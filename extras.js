@@ -6,6 +6,9 @@ const EX_DAY_MS = 24*60*60*1000;
 const EX_WEEK_MS = 7*EX_DAY_MS;
 const EX_MSK = 3*60*60*1000;
 const EX_MONDAY_SHIFT = 4*EX_DAY_MS;
+const EX_HYPE_WINDOW_MS = 5400000; // 1.5 ч; НЕ переименовывать обратно — в hype.js уже есть HYPE_WINDOW_MS
+const WEEK_WINDOWS = Math.round(EX_WEEK_MS / EX_HYPE_WINDOW_MS); // 112 окон в неделе
+
 function exDay(now){ return Math.floor((now + EX_MSK)/EX_DAY_MS); }
 function exWeek(now){ return Math.floor((now + EX_MSK - EX_MONDAY_SHIFT)/EX_WEEK_MS); }
 function exNextDay(now){ return (exDay(now)+1)*EX_DAY_MS - EX_MSK; }
@@ -34,7 +37,7 @@ const HORO_ADVICE = [
 ];
 const ANON_NAMES = ['Анонимус','Тот-кого-нельзя-называть','Секретный агент','Человек-невидимка','Товарищ X','Засекреченный товарищ','Никто из ниоткуда'];
 
-let topRows = null, topProfiles = {}, topWeek = -1, horoDay = -1, quoteDay = -1, quoteData = null, lastLs = null;
+let topRows = null, topProfiles = {}, topWeek = -1, horoDay = -1, quoteDay = -1, quoteData = null, lastLs = null, topExpanded = false;
 
 function exGet(p){ return fetch(EX_URL+p).then(r=>r.ok?r.json():null).catch(()=>null); }
 function exArr(x){ if(!x) return []; if(Array.isArray(x)) return x; return Object.keys(x).sort((a,b)=>Number(a)-Number(b)).map(k=>x[k]); }
@@ -43,14 +46,25 @@ function exPick(rng, arr){ return arr[Math.floor(rng()*arr.length)]; }
 function exAlias(key){ return exPick(window.hypeRng(key+'#anon'+exWeek(Date.now())), ANON_NAMES); }
 window.exAlias = exAlias;
 
-/* ---------- ТОП НЕДЕЛИ ---------- */
+/* ---------- ТОП НЕДЕЛИ: среднее за все окна прошлой недели ---------- */
 async function loadTop(){
   const [auth, awards, profiles] = await Promise.all([exGet('/auth_2027.json'), exGet('/awards_2027.json'), exGet('/profiles_2027.json')]);
   if(!auth){ document.getElementById('topWeek').innerHTML=''; return; }
   topProfiles = profiles || {};
   const week = exWeek(Date.now());
-  topRows = Object.keys(auth).map(k => ({ key:k, v: window.hypeRoll(k, '#w'+week, exArr(awards && awards[k])) }))
-    .sort((a,b)=> b.v-a.v || a.key.localeCompare(b.key,'ru'));
+  const currentBucket = Math.floor(Date.now()/EX_HYPE_WINDOW_MS);
+  const weekStart = currentBucket - WEEK_WINDOWS;
+
+  topRows = Object.keys(auth).map(k => {
+    const userAwards = exArr(awards && awards[k]);
+    let sum = 0;
+    for(let b = weekStart; b < currentBucket; b++){
+      sum += window.hypeRoll(k, '#'+b, userAwards);
+    }
+    const avg = Math.round(sum / WEEK_WINDOWS);
+    return { key: k, v: avg };
+  }).sort((a,b)=> b.v-a.v || a.key.localeCompare(b.key,'ru'));
+
   topWeek = week;
   renderTop();
 }
@@ -60,10 +74,15 @@ function renderTop(){
   const sec = document.getElementById('topWeek');
   if(!topRows){ sec.innerHTML=''; return; }
   const key = localStorage.getItem(EX_LS);
-  const top10 = topRows.slice(0,10);
   const myIdx = key ? topRows.findIndex(r=>r.key===key) : -1;
-  const rows = top10.map((r,i)=>topRowHtml(r,i,i===myIdx)).join('');
-  const extra = (myIdx >= 10) ? topRowHtml(topRows[myIdx], myIdx, true) : '';
+
+  const visible = topExpanded ? topRows : topRows.slice(0,10);
+  const rows = visible.map((r,i)=>topRowHtml(r, i, i===myIdx)).join('');
+  const extra = (!topExpanded && myIdx >= 10) ? topRowHtml(topRows[myIdx], myIdx, true) : '';
+
+  const total = topRows.length;
+  const showBtn = total > 10 ? `<button class="topweek-toggle" id="topToggle">${topExpanded?'Свернуть':'Показать весь список ('+total+')'}</button>` : '';
+
   sec.innerHTML = `<div class="topweek-card">
     <div class="topweek-head">
       <h2>🏆 Топ недели</h2>
@@ -71,10 +90,14 @@ function renderTop(){
       <span class="topweek-countdown" title="Обновление по понедельникам в 00:00 МСК">до смены: <b class="topweek-cd">…</b></span>
     </div>
     <ol class="topweek-list">${rows}${extra}</ol>
+    ${showBtn}
     ${ key ? '' : `<p class="topweek-note">Войди, чтобы увидеть своё место в топе.<br><button type="button" id="topLoginBtn">Войти / Зарегистрироваться</button></p>` }
   </div>`;
-  const btn = document.getElementById('topLoginBtn');
-  if(btn) btn.addEventListener('click', ()=>{ const b=document.getElementById('cabinetBtn'); if(b) b.click(); });
+
+  const btn = document.getElementById('topToggle');
+  if(btn) btn.addEventListener('click', ()=>{ topExpanded = !topExpanded; renderTop(); });
+  const loginBtn = document.getElementById('topLoginBtn');
+  if(loginBtn) loginBtn.addEventListener('click', ()=>{ const b=document.getElementById('cabinetBtn'); if(b) b.click(); });
   exTopCd();
 }
 

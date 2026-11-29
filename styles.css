@@ -29,9 +29,7 @@
     }
 
     .pictures {
-        width: 90%;
-        padding: 10px;
-        flex-direction: column;
+        display: none;
     }
 
     .main-logo img {
@@ -321,10 +319,6 @@
 
     nav ul li {
         font-size: 22px;
-    }
-
-    .main-part {
-        width: 55%;
     }
 
     .sabl h1 {

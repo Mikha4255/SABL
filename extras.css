@@ -153,3 +153,12 @@
     margin-top: 30px;
   }
 }
+
+.topweek-subtitle{font-size:13px;color:var(--muted);margin:0 0 14px;font-family:"Bellota",system-ui;}
+.topweek-toggle{display:block;margin:18px auto 0;padding:12px 28px;background:transparent;border:2px solid var(--orange2);color:var(--orange2);border-radius:22px;font:700 15px "Bellota",system-ui;cursor:pointer;transition:all .3s;}
+.topweek-toggle:hover{background:var(--orange2);color:var(--back);transform:scale(1.04);}
+
+.cab-consent{margin:12px 0;padding:12px;background:rgba(255,77,0,.06);border:2px solid var(--orange2);border-radius:12px;}
+.cab-consent-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px;color:var(--cream);line-height:1.5;}
+.cab-consent-label input[type="checkbox"]{margin-top:2px;flex-shrink:0;width:18px;height:18px;accent-color:var(--orange);cursor:pointer;}
+.cab-consent-label:hover{color:var(--orange-light);}

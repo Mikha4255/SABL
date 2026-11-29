@@ -165,6 +165,12 @@ function cabRenderLogin(body){
         <input type="text" id="cabName" placeholder="Фамилия Имя" required autocomplete="off">
         <input type="text" id="cabClass" placeholder="Класс (например: 11В)" required autocomplete="off">
         <input type="password" id="cabPass" placeholder="Пароль" required>
+        <div class="cab-consent" id="cabConsentBlock" style="display:none">
+          <label class="cab-consent-label">
+            <input type="checkbox" id="cabConsent">
+            <span>Я разрешаю использование моего ФИО и фото на сайте SABL для участия в премии, публикации в топе недели и отображения в кабинете</span>
+          </label>
+        </div>
         <div class="cab-error" id="cabError"></div>
         <button type="submit" id="cabSubmit">Войти</button>
       </form>
@@ -176,6 +182,7 @@ function cabRenderLogin(body){
     document.getElementById('cabTabReg').classList.toggle('on', m==='reg');
     document.getElementById('cabSubmit').textContent = m==='login' ? 'Войти' : 'Создать аккаунт';
     document.getElementById('cabHint').textContent = m==='login' ? 'Введи данные своего аккаунта' : 'Новый аккаунт: ФИО и класс должны быть точными, как у организатора в списке';
+    document.getElementById('cabConsentBlock').style.display = m==='reg' ? 'block' : 'none';
     document.getElementById('cabError').textContent = '';
   };
   document.getElementById('cabTabLogin').addEventListener('click', ()=>setMode('login'));
@@ -188,6 +195,9 @@ function cabRenderLogin(body){
     const cls = document.getElementById('cabClass').value.trim().toUpperCase();
     const pass = document.getElementById('cabPass').value;
     if(!name || !cls || !pass){ err.textContent='Заполните все поля!'; return; }
+    if(mode === 'reg' && !document.getElementById('cabConsent').checked){
+      err.textContent='❌ Нужно дать согласие на использование ФИО и фото'; return;
+    }
     const key = `${name}|${cls}`, enc = encodeURIComponent(key);
     const stored = await cabGet(CAB_AUTH+'/'+enc+'.json');
     const exists = stored !== null && stored !== undefined;
