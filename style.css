@@ -780,3 +780,18 @@ body.modal-open {
         justify-content: center;
     }
 }
+
+/* ===== Scroll reveal: элементы появляются при прокрутке ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+/* Отключаем анимацию у пользователей, которые не любят движение */
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+}
