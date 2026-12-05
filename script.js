@@ -29,6 +29,7 @@ function showYear(event, year){
     let btns = activeYear.querySelectorAll('.switch-btn');
     btns.forEach(btn => btn.classList.remove('active'));
     btns[0].classList.add('active');
+    restartReveal(activeYear);
 }
 
 function showNom(event, category) {
@@ -48,6 +49,21 @@ function showNom(event, category) {
     let btns = activeYear.querySelectorAll('.switch-btn');
     btns.forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
+    const activeSection = category === 'main' ? mainNoms : dopNoms;
+    restartReveal(activeSection);
+}
+
+function restartReveal(container) {
+    const cards = container.querySelectorAll('.nomcard.reveal');
+    cards.forEach(card => {
+        card.classList.remove('visible');
+    });
+    setTimeout(() => {
+        cards.forEach((card, i) => {
+            card.style.transitionDelay = (i % 6) * 80 + 'ms';
+            card.classList.add('visible');
+        });
+    }, 50);
 }
 
 let faqItems = document.querySelectorAll('.faq-item');

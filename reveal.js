@@ -1,6 +1,5 @@
 'use strict';
 document.addEventListener('DOMContentLoaded', () => {
-  /* ===== Автоматическая пометка блоков для появления при скролле ===== */
   const SELECTORS = [
     '.sabl-panels',
     '.pictures',
@@ -19,18 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   SELECTORS.forEach(sel => {
     document.querySelectorAll(sel).forEach(el => {
-      if(el.hasAttribute('hidden')) return; // не помечаем скрытые логикой
+      if(el.hasAttribute('hidden')) return;
       el.classList.add('reveal');
     });
   });
-
-  /* ===== Stagger для карточек номинаций внутри активного года ===== */
   document.querySelectorAll('#year2027 .nomcard, #year2026 .nomcard, #year2025 .nomcard').forEach((card, i) => {
     card.style.transitionDelay = (i % 6) * 80 + 'ms';
     card.classList.add('reveal');
   });
-
-  /* ===== IntersectionObserver: один раз — и отписываемся ===== */
   const els = document.querySelectorAll('.reveal');
   if(!els.length) return;
   const io = new IntersectionObserver((entries, obs) => {
