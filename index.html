@@ -25,6 +25,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="SABL">
     <link rel="apple-touch-icon" href="вспомогательные_объекты/icon-192.png">
+    <link rel="preload" as="image" href="вспомогательные_объекты/Logo_sabl_2026_2027.png">
+    <link rel="preload" as="image" href="вспомогательные_объекты/main_part.png">
+    <link rel="preload" as="style" href="style.css">
 </head>
 <body>
     <button id="cabinetBtn" type="button">👤 Кабинет</button>
@@ -57,8 +60,8 @@
                 <img class="prikol" src="вспомогательные_объекты/prikol_1.png" loading="lazy" alt="прикол">
                 <img class="prikol6" src="вспомогательные_объекты/prikol_6.png" loading="lazy" alt="прикол">
                 <div class="pictures">
-                    <a href="https://t.me/+J8AarAYAgAY5ZTNi"><img class="main-logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" loading="lazy" alt="лого"></a>
-                    <a href="https://t.me/+J8AarAYAgAY5ZTNi"><img class="main-part" src="вспомогательные_объекты/main_part.png" alt="1535"></a>
+                    <a href="https://t.me/+J8AarAYAgAY5ZTNi"><img class="main-logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" loading="lazy" alt="лого" fetchpriority="high"></a>
+                    <a href="https://t.me/+J8AarAYAgAY5ZTNi"><img class="main-part" src="вспомогательные_объекты/main_part.png" alt="1535" fetchpriority="high"></a>
                 </div>
                 <section id="hypeHome" hidden></section>
                 <hr class="top-bottom">
@@ -91,466 +94,11 @@
             <h1>НОМИНАЦИИ</h1>
             <img class="prikol3" src="вспомогательные_объекты/prikol_3.png" loading="lazy" alt="прикол">
             <img class="prikol7" src="вспомогательные_объекты/prikol_7.png" loading="lazy" alt="прикол">
-            <div class="archive" >
+            <div class="archive">
                 <h2>Посмотреть любой год</h2>
-                <div class="all-years">
-                    <button class="archive-btn" onclick="showYear(event, '2027')">2027</button>
-                    <button class="archive-btn" onclick="showYear(event, '2026')">2026</button>
-                    <button class="archive-btn" onclick="showYear(event, '2025')">2025</button>
-                </div>
+                <div class="all-years" id="allYears"></div>
             </div>
-
-            <div id="year2027">
-                <div class="switch">
-                    <button class="switch-btn" onclick="showNom(event, 'main')">Основные</button>
-                    <button class="switch-btn" onclick="showNom(event, 'dop')">Дополнительные</button>
-                </div>
-                <div class="main-noms">
-                    <h2>ОСНОВНЫЕ НОМИНАЦИИ</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-king.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL KING <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-queen.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL QUEEN <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-mem.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Человек-мем года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-teachers.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Учителя года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-zavoz.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Лучший завозёр <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-praim.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Прайм года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="dop-noms">
-                    <h2>Дополнительные номинации</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-vozdyx.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Воздухан года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-sobutia.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Событие года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-xarizma.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Харизма года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-para-goda.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Пара года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-partia-goda.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    ПАРТИЯ ГОДА <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="вспомогательные_объекты/NONE.png" alt="NONE"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-style.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Стиль года <br>
-                                    <span>NONE</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div id="year2026" style="display: none;">
-                <div class="switch">
-                    <button class="switch-btn" onclick="showNom(event, 'main')">Основные</button>
-                    <button class="switch-btn" onclick="showNom(event, 'dop')">Дополнительные</button>
-                </div>
-                
-                <div class="main-noms">
-                    <h2>ПОБЕДИТЕЛИ ОСНОВНЫЕ НОМИНАЦИИ 2026</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/ivan_kop.png" alt="Копылов"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-king.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL KING <br>
-                                    <span>Иван Копылов</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/axmadulin_alex.png" alt="Ахмадулин"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-queen.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL QUEEN <br>
-                                    <span>Алексей Ахмадулин</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/anton_plaxin.png" alt="Плаксин"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-mem.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Человек-мем года <br>
-                                    <span>Антон Плаксин</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/camorodov_maksim.jpg" alt="Самородов"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-teachers.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Учитель года <br>
-                                    <span>Самородов Максим Андреевич</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/egor_chak.png" alt="Скрипчак"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Bomboclat года <br>
-                                    <span>Егор Скрипчак</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/artem_kopneenko.png" alt="Корниенко"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-zavoz.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Лучший завозёр <br>
-                                    <span>Артём Корниенко</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2026/ivan_kop.png" alt="Копылов"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-praim.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Прайм года <br>
-                                    <span>Иван Копылов</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                
-                <div class="dop-noms">
-                    <h2>ПОБЕДИТЕЛИ ДОПОЛНИТЕЛЬНЫЕ НОМИНАЦИИ 2026</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div id="event-goda" class="image"> <img src="дополнительные_номинации_2026/sobutia_goda.png" alt="Событие"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-sobutia.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Событие года <br>
-                                    <span>Стена в чём-то перед НВЛ</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div id="feil-goda" class="image"> <img src="дополнительные_номинации_2026/feil_goda.png" alt="Фейл"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Фейл года <br>
-                                    <span>Перенос НВЛ на 2 месяца</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2026/maksim_tolmochov.png" alt="Толмачёв"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Гений года <br>
-                                    <span>Максим Толмачёв</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2026/pak_anotolia.png" alt="Анатолий"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Человек-сюрприз года <br>
-                                    <span>Пак Анатолий</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2026/oleg_bondarenko.png" alt="Бондаренко"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-style.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Стиль года <br>
-                                    <span>Олег Бондаренко</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2026/ilay_perov.png" alt="Перов"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-xarizma.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Харизма года <br>
-                                    <span>Илья Перов</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-            </div>
-
-            <div id="year2025" style="display: none;">
-                <div class="switch">
-                    <button class="switch-btn" onclick="showNom(event, 'main')">Основные</button>
-                    <button class="switch-btn" onclick="showNom(event, 'dop')">Дополнительные</button>
-                </div>
-                <div class="main-noms">
-                    <h2>ПОБЕДИТЕЛИ ОСНОВНЫЕ НОМИНАЦИИ 2025</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/king.jpg" alt="Насолдин"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-king.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL KING <br>
-                                    <span>Егор Насолдин Потрошитель2000</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/queen.jpeg" alt="Ахмадулин"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-queen.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    SABL QUEEN <br>
-                                    <span>Алексей Ахмадулин</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/mem.jpeg" alt="ЛенскийZe"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-mem.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Человек-мем года <br>
-                                    <span>ЛенскийZe</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/bomboclat.jpeg" alt="Чак"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Bomboclat года <br>
-                                    <span>Чак</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/zavozer.png" alt="Седов"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-zavoz.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Лучший завозёр <br>
-                                    <span>Иван Седов</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="основные_номинации_2025/praim.jpg" alt="Насолдин"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-praim.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Прайм года <br>
-                                    <span>Егор Насолдин Потрошитель2000</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-
-                
-                <div class="dop-noms">
-                    <h2>ПОБЕДИТЕЛИ ДОПОЛНИТЕЛЬНЫЕ НОМИНАЦИИ 2025</h2>
-                    <div class="nomins">
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2025/teacher.jpg" alt="Учитель"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-teachers.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Учитель года <br>
-                                    <span>Андрей Анатольевич Крылов</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2025/minecraft.jpg" alt="майнкрафтер"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Лучший майнкрафтер года <br>
-                                    <span>Егор Насолдин Потрошитель2000</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2025/feil.png" alt="Фейл"> </div>
-                            <img class="sabl_card_logo" src="вспомогательные_объекты/Logo_sabl_2026_2027.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Фейл года <br>
-                                    <span>Сочинение Антона Плаксинав</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2025/event.jpg" alt="Событие"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-sobutia.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Событие года <br>
-                                    <span>Арсений на заключительном этапе ВСОШ</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <article class="nomcard">
-                            <div class="image"> <img src="дополнительные_номинации_2025/ParaGoda.jpg" alt="Пара"> </div>
-                            <img class="sabl_card_logo" src="nom_pic_2027/sabl-para-goda.png" alt="logo" loading="lazy">
-                            <div class="nom_info">
-                                <p>
-                                    Пара года <br>
-                                    <span>Арсений + Вика</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-            </div>
+            <div id="sabl-years" style="width:100%"></div>
         </div>
 
         
@@ -599,12 +147,37 @@
                 <div class="faq-answer">
                     <p>
                         Прежде, чем проголосовать, необходимо авторизоваться через кабинет SABL. <br>
-                        После пройдите в «Номинации» и выберите двух понравившихся номинантов в каждой номинации. <br>
+                        После пройдите в раздел «Номинации» и выберите двух понравившихся номинантов в каждой номинации. <br>
                         После того, как вы проголосуете, ваши голоса будут учтены в общем голосовании. <br>
                     </p>
                 </div>
             </div>
 
+            <div class="faq-item">
+                <button class="faq-question">
+                    Что делать если я забыл логин или пароль от кабинета?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Если вы забыли логин или пароль от кабинета SABL, вы можете написать <a href="https://t.me/sergeev_m1kha1l" target="_blank">главному организатору</a>. Он пришлёт вам ваш логин и пароль. <br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Можно ли голосовать за себя и агитировать других голосовать за вас?
+                    <span class="faq-icon">+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Да, можно голосовать за себя и агитировать других голосовать за вас. Правила премии не запрещают это делать. <br>
+                    </p>
+                </div>
+            </div>
 
             <div class="faq-item">
                 <button class="faq-question">
@@ -614,7 +187,8 @@
 
                 <div class="faq-answer">
                     <p>
-                        Победители будут объявлены на церемонии награждения SABL. <br>
+                        Победители будут объявлены на церемонии награждения SABL где-то в начале или середине весны. <br>
+                        Почему именно весной? Потому что в этом году наши классы сдают ЕГЭ. Даты расположены так, чтобы особо не мешать подготовке к экзаменам. <br>
                         Скорее всего церемония будет онлайн, так как офлайн организатор не знает как делать. <br>
                         <a href="https://t.me/+J8AarAYAgAY5ZTNi" target="_blank">#Организатордебил</a>
                     </p>
@@ -658,11 +232,19 @@
         </div>
     </footer>  
 
+    <script src="noms-data.js"></script>
+    <script src="noms-render.js"></script>
     <script src="script.js"></script>
     <script src="vote.js"></script>
     <script src="cabinet.js"></script>
     <script src="hype.js"></script>
     <script src="extras.js"></script>
     <script src="reveal.js"></script>
+    <script src="skeleton.js"></script>
+    <script>
+      if('serviceWorker' in navigator){
+        window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+      }
+    </script>
 </body>
 </html>

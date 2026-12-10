@@ -265,30 +265,8 @@ hr {
     transform: scale(1.05) rotate(2deg);
 }
 
-#year2027, #year2026, #year2025 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: var(--orange2);
-    font-size: 40px;
-    width: 100%;
-}
-
-#year2027 h2, #year2026 h2, #year2025 h2{
-    margin-top: 35px;
-    margin-bottom: 35px;
-}
-
 .main-noms, .dop-noms{
     width: 100%;
-}
-
-.main-noms{
-    display: block;
-}
-
-.dop-noms{
-    display: none;
 }
 
 .nomins{
@@ -339,10 +317,6 @@ hr {
     background-color: var(--back);
     border: 3px solid var(--orange);
     border-radius: 25px;
-}
-
-#event-goda, #feil-goda{
-    border: none;
 }
 
 .image img{

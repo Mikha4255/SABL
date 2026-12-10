@@ -42,30 +42,10 @@
 .horo-adv{font-family:"Caveat",cursive;font-size:22px;color:var(--paper);margin:0;}
 @media(max-width:700px){.topweek-row{padding:10px 12px;gap:10px;}.topweek-rank{width:32px;font-size:16px;}.topweek-name{font-size:15px;}.topweek-val{font-size:22px;}.topweek-countdown{margin-left:0;width:100%;}.horo-card{padding:18px 16px;}}
 
-#year2027 h2, #year2026 h2, #year2025 h2{
-  font-family:"Cinzel Decorative",serif; font-weight:700;
-  font-size:clamp(24px,3.6vw,46px); line-height:1.25; letter-spacing:.03em;
-  text-transform:uppercase; color:var(--orange2);
-  text-shadow:3px 3px 0 rgba(255,77,0,.22);
-  max-width:1100px; margin:35px auto; padding:0 14px;
-}
-#year2027 h2::before, #year2026 h2::before, #year2025 h2::before,
-#year2027 h2::after, #year2026 h2::after, #year2025 h2::after{
-  content:'✦'; color:var(--orange-light); font-size:.55em; vertical-align:middle;
-}
-#year2027 h2::before, #year2026 h2::before, #year2025 h2::before{ margin-right:14px; }
-#year2027 h2::after, #year2026 h2::after, #year2025 h2::after{ margin-left:14px; }
-@media (max-width:700px){
-  #year2027 h2, #year2026 h2, #year2025 h2{ font-size:clamp(19px,5.2vw,28px); margin:22px auto; }
-  #year2027 h2::before, #year2026 h2::before, #year2025 h2::before{ margin-right:8px; }
-  #year2027 h2::after, #year2026 h2::after, #year2025 h2::after{ margin-left:8px; }
-}
 
-#year2027 h2, #year2026 h2, #year2025 h2,
 .topweek-head h2, .cab-panel h2, .cab-avatar, .hype-locked-title, .sabl-copy em{
   font-family:"Forum",serif; font-weight:400;
 }
-#year2027 h2, #year2026 h2, #year2025 h2{ letter-spacing:.05em; }
 
 #nom h1{
   font-family:"Forum",serif; font-weight:400;
@@ -162,3 +142,57 @@
 .cab-consent-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px;color:var(--cream);line-height:1.5;}
 .cab-consent-label input[type="checkbox"]{margin-top:2px;flex-shrink:0;width:18px;height:18px;accent-color:var(--orange);cursor:pointer;}
 .cab-consent-label:hover{color:var(--orange-light);}
+
+/* ===== Skeleton loaders ===== */
+.skel{position:relative;overflow:hidden;background:var(--ink-light2);border-radius:10px;}
+.skel::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(242,230,212,.09),transparent);animation:skelShimmer 1.4s infinite;}
+@keyframes skelShimmer{to{transform:translateX(100%)}}
+.skel-card{border:3px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;align-items:center;background:var(--ink-light);}
+.skel-gauge{width:220px;height:110px;border-radius:110px 110px 0 0;}
+.skel-num{width:90px;height:56px;border-radius:12px;}
+.skel-line{height:14px;width:70%;}
+.skel-line.short{width:40%;}
+.skel-row{display:flex;gap:14px;align-items:center;width:100%;padding:12px 16px;border:2px solid var(--line);border-radius:14px;}
+.skel-rank{width:34px;height:20px;}
+.skel-name{flex:1;height:16px;}
+.skel-val{width:40px;height:24px;}
+@media (prefers-reduced-motion: reduce){.skel::after{animation:none;}}
+
+/* ===== Hover карточек: подъём + свечение + блик строго внутри ===== */
+.nomcard{will-change:transform;}
+.nomcard.settled{transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease;}
+.nomcard.settled:hover{
+  transform:translateY(-7px) scale(1.02);
+  border-color:var(--orange);
+  box-shadow:0 16px 34px rgba(255,77,0,.30), 0 0 0 1px rgba(255,77,0,.4);
+}
+.nomcard::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(242,230,212,.16) 50%,rgba(255,139,66,.20) 55%,transparent 65%);
+  background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
+}
+.nomcard.settled:hover::after{transition:background-position .7s ease;background-position:-30% 0;}
+.sabl_card_logo{transition:transform .3s ease;}
+.nomcard.settled:hover .sabl_card_logo{transform:rotate(-6deg) scale(1.08);}
+.nom_info p{transition:color .25s;}
+.nomcard.settled:hover .nom_info p{color:var(--orange-light);}
+.image{transition:border-color .25s, box-shadow .25s;}
+.nomcard.settled:hover .image{border-color:var(--orange-light);box-shadow:0 0 16px rgba(255,77,0,.35);}
+
+[id^="year"] h2{
+  font-family:"Forum",serif; font-weight:400;
+  font-size:clamp(24px,3.6vw,46px); line-height:1.25; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--orange2);
+  text-shadow:3px 3px 0 rgba(255,77,0,.22);
+  max-width:1100px; margin:35px auto; padding:0 14px;
+}
+[id^="year"] h2::before, [id^="year"] h2::after{
+  content:'✦'; color:var(--orange-light); font-size:.55em; vertical-align:middle;
+}
+[id^="year"] h2::before{ margin-right:14px; }
+[id^="year"] h2::after{ margin-left:14px; }
+@media (max-width:700px){
+  [id^="year"] h2{ font-size:clamp(19px,5.2vw,28px); margin:22px auto; }
+  [id^="year"] h2::before{ margin-right:8px; }
+  [id^="year"] h2::after{ margin-left:8px; }
+}
