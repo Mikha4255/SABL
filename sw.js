@@ -1,8 +1,8 @@
 'use strict';
-const CACHE = 'sabl-v3';
+const CACHE = 'sabl-v5';
 const CORE = [
   './', 'index.html', 'style.css', 'styles.css', 'cabinet.css', 'hype.css', 'sabl.css', 'extras.css',
-  'script.js', 'vote.js', 'cabinet.js', 'hype.js', 'extras.js', 'reveal.js', 'skeleton.js', 'noms-data.js', 'noms-render.js',
+  'script.js', 'vote.js', 'cabinet.js', 'hype.js', 'extras.js', 'reveal.js', 'skeleton.js', 'noms-data.js', 'noms-render.js', 'nav.js', 'calendar.js',
   'manifest.webmanifest',
   'вспомогательные_объекты/sabl_web.png',
   'вспомогательные_объекты/Logo_sabl_2026_2027.png',

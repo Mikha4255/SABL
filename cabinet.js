@@ -44,8 +44,8 @@ async function cabPut(p,d){
 function cabToArray(x){ if(!x) return []; if(Array.isArray(x)) return x; return Object.keys(x).sort((a,b)=>Number(a)-Number(b)).map(k=>x[k]); }
 function cabEsc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function cabOpen(){ document.getElementById('cabinetOverlay').classList.add('active'); document.body.classList.add('modal-open'); cabRender(); }
-function cabClose(){ document.getElementById('cabinetOverlay').classList.remove('active'); document.body.classList.remove('modal-open'); }
+function cabOpen(){ document.getElementById('cabinetOverlay').classList.add('active'); if(window.sablLockScroll) window.sablLockScroll(); else document.body.classList.add('modal-open'); cabRender(); }
+function cabClose(){ document.getElementById('cabinetOverlay').classList.remove('active'); if(window.sablUnlockScroll) window.sablUnlockScroll(); else document.body.classList.remove('modal-open'); }
 
 function cabSpark(hist){
   if(!hist.length) return '<p class="cab-empty">График появится после первого обновления хайпа.</p>';

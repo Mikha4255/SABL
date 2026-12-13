@@ -78,13 +78,6 @@
         margin: 5px;
     }
 
-    #year2027 h2,
-    #year2026 h2,
-    #year2025 h2 {
-        font-size: 24px;
-        margin: 20px 10px;
-    }
-
     .nomins {
         gap: 20px;
         padding: 20px 10px;

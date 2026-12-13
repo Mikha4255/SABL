@@ -94,6 +94,7 @@ const HORO_ADVICE = [
 ];
 const ANON_NAMES = ['Анонимус','Тот-кого-нельзя-называть','Секретный агент','Человек-невидимка','Товарищ X','Засекреченный товарищ','Никто из ниоткуда'];
 
+const TOP_HIDDEN_NAMES = ['сергеев михаил'];
 let topRows = null, topProfiles = {}, topWeek = -1, horoDay = -1, quoteDay = -1, quoteData = null, lastLs = null, topExpanded = false;
 
 function exGet(p){ return fetch(EX_URL+p).then(r=>r.ok?r.json():null).catch(()=>null); }
@@ -109,18 +110,20 @@ async function loadTop(){
   if(!auth){ document.getElementById('topWeek').innerHTML=''; return; }
   topProfiles = profiles || {};
   const week = exWeek(Date.now());
-  const currentBucket = Math.floor(Date.now()/EX_HYPE_WINDOW_MS);
-  const weekStart = currentBucket - WEEK_WINDOWS;
+  // границы ПРОШЛОЙ календарной недели (пн 00:00 — пн 00:00 МСК) в номерах 1.5-ч окон
+  const b0 = Math.floor(((week-1)*EX_WEEK_MS + EX_MONDAY_SHIFT - EX_MSK)/EX_HYPE_WINDOW_MS);
+  const b1 = Math.floor((week*EX_WEEK_MS + EX_MONDAY_SHIFT - EX_MSK)/EX_HYPE_WINDOW_MS);
+  const n = Math.max(1, b1-b0);
 
-  topRows = Object.keys(auth).map(k => {
-    const userAwards = exArr(awards && awards[k]);
-    let sum = 0;
-    for(let b = weekStart; b < currentBucket; b++){
-      sum += window.hypeRoll(k, '#'+b, userAwards);
-    }
-    const avg = Math.round(sum / WEEK_WINDOWS);
-    return { key: k, v: avg };
-  }).sort((a,b)=> b.v-a.v || a.key.localeCompare(b.key,'ru'));
+  topRows = Object.keys(auth)
+    .filter(k => !TOP_HIDDEN_NAMES.includes(k.split('|')[0].toLowerCase().replace(/\s+/g,' ').trim()))
+    .map(k => {
+      const userAwards = exArr(awards && awards[k]);
+      let sum = 0;
+      for(let b=b0;b<b1;b++) sum += window.hypeRoll(k, '#'+b, userAwards);
+      return { key:k, v: Math.round(sum/n) };
+    })
+    .sort((a,b)=> b.v-a.v || a.key.localeCompare(b.key,'ru'));
 
   topWeek = week;
   renderTop();
@@ -210,18 +213,30 @@ function exHoroCd(){
   el.textContent = p(Math.floor(left/3600000))+':'+p(Math.floor(left%3600000/60000))+':'+p(Math.floor(left%60000/1000));
 }
 
-/* ---------- ЦИТАТА ДНЯ ---------- */
+/* ---------- ЦИТАТА ДНЯ + РЕАКЦИИ ---------- */
+let quoteReactions = {};
+function exVoterId(){
+  const u = localStorage.getItem(EX_LS);
+  if(u) return u;
+  let g = localStorage.getItem('sabl_guest_id');
+  if(!g){ g = 'guest-' + Math.random().toString(36).slice(2,10); localStorage.setItem('sabl_guest_id', g); }
+  return g;
+}
 async function loadQuote(){
-  const [qs, cur] = await Promise.all([exGet('/quotes_2027.json'), exGet('/quote_of_day_2027.json')]);
+  const [qs, cur, reacts] = await Promise.all([
+    exGet('/quotes_2027.json'), exGet('/quote_of_day_2027.json'), exGet('/quote_reactions_2027.json')
+  ]);
+  quoteReactions = reacts || {};
   const list = exArr(qs).filter(q=>q && q.text);
   const day = exDay(Date.now());
   let pick = null;
-  if(cur && cur.d===day && list[cur.i] && list[cur.i].text===cur.text){ pick = cur; }
-  else if(list.length){
+  if(cur && cur.d===day && list[cur.i] && list[cur.i].text===cur.text){
+    pick = Object.assign({}, cur, { t:(list[cur.i].t)||cur.t||0 });
+  } else if(list.length){
     const rng = window.hypeRng('quote#'+day);
     let i = Math.floor(rng()*list.length);
     if(cur && typeof cur.i==='number' && list.length>1 && i===cur.i) i = (i+1)%list.length;
-    pick = { d:day, i, text:list[i].text, author:list[i].author||'аноним' };
+    pick = { d:day, i, text:list[i].text, author:list[i].author||'аноним', t:list[i].t||0 };
     try{ await fetch(EX_URL+'/quote_of_day_2027.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pick)}); }catch(e){}
   }
   quoteData = { list, pick };
@@ -242,14 +257,41 @@ function renderQuote(){
       <div class="quote-foot"><span class="quote-count">цитат в архиве: 0</span><button type="button" id="quoteAddBtn">Быть первым</button></div></div>`;
   } else {
     const p = quoteData.pick;
+    const rid = String(p.t || p.text);
+    const r = quoteReactions[rid] || { up:0, down:0, voters:{} };
+    const my = r.voters[exVoterId()] || 0;
     sec.innerHTML = `<div class="quote-card">${head}
       <p class="quote-text">«${exEsc(p.text)}»</p>
       <p class="quote-author">— ${exEsc(p.author)}</p>
+      <div class="quote-react">
+        <button type="button" id="qLike" class="qr-btn up${my===1?' on':''}" aria-pressed="${my===1}">👍 <b>${r.up||0}</b></button>
+        <button type="button" id="qDown" class="qr-btn down${my===-1?' on':''}" aria-pressed="${my===-1}">👎 <b>${r.down||0}</b></button>
+        <span class="qr-hint">реакции пока просто для настроения</span>
+      </div>
       <div class="quote-foot"><span class="quote-count">цитат в архиве: ${quoteData.list.length}</span><button type="button" id="quoteAddBtn">Добавить свою</button></div></div>`;
+    const like = document.getElementById('qLike'), down = document.getElementById('qDown');
+    if(like) like.addEventListener('click', ()=>exReact(1));
+    if(down) down.addEventListener('click', ()=>exReact(-1));
   }
   const btn = document.getElementById('quoteAddBtn');
   if(btn) btn.addEventListener('click', ()=>{ const b=document.getElementById('cabinetBtn'); if(b) b.click(); });
   exQuoteCd();
+}
+async function exReact(dir){
+  if(!quoteData || !quoteData.pick) return;
+  const rid = String(quoteData.pick.t || quoteData.pick.text);
+  const vid = exVoterId();
+  const cur = quoteReactions[rid] || { up:0, down:0, voters:{} };
+  const prev = cur.voters[vid] || 0;
+  const next = prev === dir ? 0 : dir;
+  const rec = { up:cur.up||0, down:cur.down||0, voters:Object.assign({}, cur.voters) };
+  if(prev===1) rec.up--; if(prev===-1) rec.down--;
+  if(next===1) rec.up++; if(next===-1) rec.down++;
+  if(next===0) delete rec.voters[vid]; else rec.voters[vid]=next;
+  rec.up=Math.max(0,rec.up); rec.down=Math.max(0,rec.down);
+  quoteReactions[rid]=rec;
+  renderQuote();
+  try{ await fetch(EX_URL+'/quote_reactions_2027/'+encodeURIComponent(rid)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}); }catch(e){}
 }
 function exQuoteCd(){
   const el = document.querySelector('#quoteHome .quote-cd');

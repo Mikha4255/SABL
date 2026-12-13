@@ -15,10 +15,12 @@
       const img = (y.done && n.winner && n.img) ? n.img : SABL_NONE;
       const logo = n.logo || SABL_NOM_PICS[norm(n.title)] || SABL_LOGO_DEFAULT;
       const frame = n.frame === false ? ' style="border:none"' : '';
+      const propose = !y.done ? `<button class="propose-btn" type="button" data-nom="${esc(n.title)}">✦ Предложить</button>` : '';
       return `<article class="nomcard">
         <div class="image"${frame}><img src="${esc(img)}" alt="${esc(winner)}" loading="lazy"></div>
         <img class="sabl_card_logo" src="${esc(logo)}" alt="logo" loading="lazy">
         <div class="nom_info"><p>${esc(n.title)}<br><span>${esc(winner)}</span></p></div>
+        ${propose}
       </article>`;
     };
     const section = (cls, heading, list) => `<div class="${cls}" style="display:${cls==='main-noms'?'block':'none'};width:100%">

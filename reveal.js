@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const SELECTORS = [
     '.sabl-panels', '.pictures', '#hypeHome', '.sabl', '.qwer', '#topWeek',
-    '#nom', '#nom h1', '.archive', '#sabl-years > div',
+    '#nom', '#nom h1', '.archive', '#sabl-years > div', '#calendar',
     '.prikol_div', '.faq', 'footer'
   ];
   SELECTORS.forEach(sel => {
