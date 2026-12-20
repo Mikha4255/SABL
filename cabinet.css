@@ -128,3 +128,24 @@
   content:'без герба, но с почётом'; font-family:"Caveat",cursive;
   font-size:16px; color:var(--muted);
 }
+#cabinetOverlay{
+  display:flex !important;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .34s ease, visibility 0s linear .34s;
+}
+#cabinetOverlay.active{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transition:opacity .34s ease, visibility 0s;
+}
+#cabinetOverlay .cab-panel{
+  transform:translateY(26px) scale(.985); opacity:0;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+}
+#cabinetOverlay.active .cab-panel{ transform:none; opacity:1; }
+#cabinetOverlay.closing .cab-panel{
+  transform:translateY(18px) scale(.99); opacity:0;
+  transition:transform .3s ease, opacity .26s ease;
+}
+@media (prefers-reduced-motion: reduce){
+  #cabinetOverlay, #cabinetOverlay .cab-panel{ transition:none !important; }
+}

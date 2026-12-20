@@ -28,18 +28,6 @@
         padding: 40px 10px 5px;
     }
 
-    .pictures {
-        display: none;
-    }
-
-    .main-logo img {
-        width: 100%;
-    }
-
-    .main-part {
-        width: 90%;
-    }
-
     .prikol, .prikol6 {
         display: none;
     }

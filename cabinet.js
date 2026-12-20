@@ -44,8 +44,29 @@ async function cabPut(p,d){
 function cabToArray(x){ if(!x) return []; if(Array.isArray(x)) return x; return Object.keys(x).sort((a,b)=>Number(a)-Number(b)).map(k=>x[k]); }
 function cabEsc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function cabOpen(){ document.getElementById('cabinetOverlay').classList.add('active'); if(window.sablLockScroll) window.sablLockScroll(); else document.body.classList.add('modal-open'); cabRender(); }
-function cabClose(){ document.getElementById('cabinetOverlay').classList.remove('active'); if(window.sablUnlockScroll) window.sablUnlockScroll(); else document.body.classList.remove('modal-open'); }
+let cabClosing = false, cabCloseTimer = null;
+function cabOpen(){
+  const ov = document.getElementById('cabinetOverlay');
+  if(cabCloseTimer){ clearTimeout(cabCloseTimer); cabCloseTimer = null; }
+  cabClosing = false;
+  ov.classList.remove('closing');
+  ov.classList.add('active');
+  if(window.sablLockScroll) window.sablLockScroll(); else document.body.classList.add('modal-open');
+  cabRender();
+}
+function cabClose(){
+  const ov = document.getElementById('cabinetOverlay');
+  if(!ov.classList.contains('active') || cabClosing) return;
+  cabClosing = true;
+  ov.classList.add('closing');
+  ov.classList.remove('active');
+  cabCloseTimer = setTimeout(() => {
+    ov.classList.remove('closing');
+    cabClosing = false;
+    cabCloseTimer = null;
+    if(window.sablUnlockScroll) window.sablUnlockScroll(); else document.body.classList.remove('modal-open');
+  }, 380);
+}
 
 function cabSpark(hist){
   if(!hist.length) return '<p class="cab-empty">График появится после первого обновления хайпа.</p>';
