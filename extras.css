@@ -384,7 +384,84 @@ body::-webkit-scrollbar-thumb:hover{background:var(--orange);}
   #sabl-years .switch .switch-btn{font-size:14px;padding:8px 16px;}
   #sabl-years h2{margin:0 auto 14px !important;}
 }
-
-/* ===== Хайп и топ на новых местах ===== */
 #hypeHome{width:min(92%,700px);margin:34px auto 10px;}
 #topWeek{width:min(96%,1100px);margin:10px auto 30px;}
+
+
+/* ===== Большой отсчёт до церемонии: жирная церемониальная типографика ===== */
+#ceremonyCount{width:95%;margin:60px auto 0;}
+.cc-band{position:relative;overflow:hidden;border:3px solid var(--orange2);border-radius:26px;background:linear-gradient(150deg,#2a0b03,#1f0803 45%,#291612);box-shadow:0 22px 50px rgba(255,77,0,.18);}
+.cc-aurora{position:absolute;inset:-45%;pointer-events:none;filter:blur(26px) saturate(1.25);background:radial-gradient(38% 55% at 18% 30%,rgba(255,77,0,.4),transparent 60%),radial-gradient(32% 50% at 82% 22%,rgba(220,12,12,.38),transparent 60%),radial-gradient(42% 58% at 62% 82%,rgba(212,175,55,.26),transparent 60%);animation:ccAurora 11s ease-in-out infinite alternate;}
+@keyframes ccAurora{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1);}to{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.1);}}
+.cc-grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+.cc-ember{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle at 35% 35%,#ffd9a0,#ff6f00 60%,rgba(255,77,0,0));animation:ccEmber 5.5s linear infinite;}
+.cc-ember.c1{left:8%;animation-delay:0s;} .cc-ember.c2{left:24%;animation-delay:1.4s;width:4px;height:4px;} .cc-ember.c3{left:41%;animation-delay:2.6s;} .cc-ember.c4{left:58%;animation-delay:.8s;width:4px;height:4px;} .cc-ember.c5{left:74%;animation-delay:3.4s;} .cc-ember.c6{left:90%;animation-delay:2s;width:5px;height:5px;}
+@keyframes ccEmber{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.85}60%{opacity:.6}100%{transform:translateY(-260px) translateX(14px) scale(1.1);opacity:0}}
+.cc-seal{position:absolute;top:22px;right:22px;z-index:3;width:64px;height:64px;border-radius:50%;border:3px solid var(--orange2);background:radial-gradient(circle at 35% 30%,#ff8b42,#840000 70%);color:var(--yellow);font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 0 22px rgba(255,77,0,.45), inset 0 2px 0 rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.2,1.4,.3,1), box-shadow .3s;animation:ccSealPulse 2.6s ease-in-out infinite;}
+.cc-seal:hover{transform:scale(1.12) rotate(12deg);box-shadow:0 0 34px rgba(255,77,0,.7), inset 0 2px 0 rgba(255,255,255,.4);}
+.cc-seal:active{transform:scale(.94);}
+@keyframes ccSealPulse{0%,100%{box-shadow:0 0 18px rgba(255,77,0,.4), inset 0 2px 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 32px rgba(255,77,0,.65), inset 0 2px 0 rgba(255,255,255,.35)}}
+.cc-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap;padding:38px clamp(20px,4vw,54px);}
+.cc-left{max-width:520px;}
+.cc-kicker{display:block;font:700 12px "Bellota",system-ui;letter-spacing:.34em;text-transform:uppercase;color:var(--orange-light);}
+.cc-title{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(28px,4.6vw,54px);line-height:1.12;color:var(--cream);margin:10px 0 8px;text-shadow:3px 3px 0 rgba(132,0,0,.55);}
+.cc-title span{color:var(--orange);}
+.cc-date{font:700 16px/1.5 "Bellota",system-ui;color:var(--paper);margin:0 0 16px;}
+.cc-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.cc-ics{padding:12px 22px;border:none;border-radius:16px;background:var(--orange);color:var(--back);font:700 15px "Bellota",system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(255,77,0,.4);transition:transform .25s, box-shadow .25s, background .25s;}
+.cc-ics:hover:not(:disabled){transform:translateY(-2px);background:var(--orange-light);box-shadow:0 10px 26px rgba(255,77,0,.55);}
+.cc-ics:disabled{opacity:.5;cursor:not-allowed;}
+.cc-chip{font:700 12px "Bellota",system-ui;letter-spacing:.14em;text-transform:uppercase;border-radius:14px;padding:6px 14px;}
+.cc-chip.soon{color:var(--orange2);border:2px solid var(--orange2);}
+.cc-chip.live{color:var(--back);background:var(--orange);border:2px solid var(--orange);animation:ccLive 1.4s ease-in-out infinite;}
+.cc-chip.tba{color:var(--orange-light);border:2px dashed var(--orange-light);}
+.cc-chip.past{color:var(--muted);border:2px solid var(--line);}
+@keyframes ccLive{0%,100%{box-shadow:0 0 0 0 rgba(255,77,0,.5)}50%{box-shadow:0 0 0 9px rgba(255,77,0,0)}}
+.cc-hint{font:700 11px "Bellota",system-ui;letter-spacing:.08em;color:var(--muted);margin:14px 0 0;}
+.cc-clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;}
+.cc-unit{position:relative;overflow:hidden;min-width:112px;padding:18px 18px 14px;text-align:center;border:2px solid rgba(255,111,0,.55);border-radius:18px;background:linear-gradient(180deg,#2a0b03,#1f0803);box-shadow:inset 0 2px 0 rgba(255,255,255,.14), 0 10px 24px rgba(0,0,0,.5);transition:transform .3s, border-color .3s, box-shadow .3s;}
+.cc-unit::after{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none;}
+.cc-unit:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:inset 0 2px 0 rgba(255,255,255,.18), 0 14px 30px rgba(255,77,0,.35);}
+.cc-num{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(40px,6.4vw,78px);line-height:1;color:var(--orange);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(255,77,0,.5), 2px 2px 0 rgba(132,0,0,.6);}
+.cc-num.tick{animation:ccFlip .45s cubic-bezier(.2,.9,.3,1);}
+@keyframes ccFlip{0%{transform:rotateX(88deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+.cc-lab{margin-top:8px;font:700 12px "Bellota",system-ui;letter-spacing:.28em;text-transform:uppercase;color:var(--orange-light);}
+.cc-colon{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(26px,3.6vw,44px);color:var(--orange2);animation:ccBlink 1s steps(2,start) infinite;}
+@keyframes ccBlink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.cc-tba{text-align:center;padding:10px 26px;}
+.cc-tba-month{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(40px,6vw,76px);line-height:1.1;color:var(--orange);text-shadow:0 0 26px rgba(255,77,0,.5), 3px 3px 0 rgba(132,0,0,.6);animation:ccTba 2.8s ease-in-out infinite;}
+@keyframes ccTba{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.cc-tba-sub{margin-top:10px;font:700 15px "Bellota",system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-light);}
+@media (max-width:700px){
+  .cc-inner{padding:28px 18px;gap:22px;}
+  .cc-unit{min-width:84px;padding:14px 12px 10px;}
+  .cc-colon{display:none;}
+  .cc-seal{width:52px;height:52px;top:14px;right:14px;font-size:21px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .cc-aurora,.cc-ember,.cc-seal,.cc-colon,.cc-tba-month,.cc-chip.live{animation:none !important;}
+  .cc-num.tick{animation:none;}
+}
+
+/* ===== Konami: конфетти-канвас + штамп «ХАЙП 100» ===== */
+.konami-canvas{position:fixed;inset:0;z-index:1400;pointer-events:none;}
+.konami-banner{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;pointer-events:none;transition:opacity .45s;}
+.konami-banner.out{opacity:0;}
+.kb-stamp{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(44px,9vw,110px);line-height:1;color:var(--orange);letter-spacing:.06em;padding:22px 44px;border:6px solid var(--orange);border-radius:22px;background:rgba(7,4,1,.78);backdrop-filter:blur(4px);transform:rotate(-6deg);text-shadow:0 0 34px rgba(255,77,0,.85), 4px 4px 0 var(--red);box-shadow:0 0 60px rgba(255,77,0,.5), inset 0 0 40px rgba(255,77,0,.2);animation:kbIn .5s cubic-bezier(.2,1.4,.3,1);}
+.kb-sub{margin-top:18px;text-align:center;font:700 16px "Bellota",system-ui;letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);text-shadow:0 2px 10px rgba(0,0,0,.8);}
+@keyframes kbIn{0%{transform:rotate(-6deg) scale(.4);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.konami-hype .nomcard{box-shadow:0 0 34px rgba(255,77,0,.55);}
+.konami-hype .qwer-ring{animation-duration:1.2s;}
+.konami-hype .cc-num{color:var(--yellow);}
+.konami-hype .sabl-ticker-track{animation-duration:6s;}
+@media (prefers-reduced-motion: reduce){
+  .kb-stamp{animation:none;}
+}
+
+/* ===== Отклик печати на тапы ===== */
+.cc-seal-count{position:absolute;right:-6px;bottom:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--yellow);color:var(--back);font:700 13px/24px "Bellota",system-ui;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.5);}
+.cc-seal-count:empty{display:none;}
+.cc-seal.armed{border-color:var(--yellow);box-shadow:0 0 30px rgba(212,175,55,.6), inset 0 2px 0 rgba(255,255,255,.4);}
+.cc-seal.tap{animation:ccTap .3s cubic-bezier(.2,1.6,.3,1);}
+@keyframes ccTap{0%{transform:scale(.86) rotate(-8deg);}100%{transform:scale(1) rotate(0);}}
+@media (prefers-reduced-motion: reduce){ .cc-seal.tap{animation:none;} }

@@ -68,3 +68,30 @@ document.addEventListener('DOMContentLoaded', function() {
     if(firstYearBtn) firstYearBtn.classList.add('active');
     if(firstSwitch) firstSwitch.classList.add('active');
 });
+
+(function(){
+  const btn = document.querySelector('.qwer');
+  if(!btn) return;
+  if(!window.matchMedia('(pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = null;
+  btn.addEventListener('pointermove', e => {
+    if(raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const r = btn.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      btn.style.setProperty('--ry', ((px - .5) * 10).toFixed(2) + 'deg');
+      btn.style.setProperty('--rx', ((.5 - py) * 8).toFixed(2) + 'deg');
+      btn.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      btn.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+  });
+  btn.addEventListener('pointerleave', () => {
+    btn.style.setProperty('--rx', '0deg');
+    btn.style.setProperty('--ry', '0deg');
+    btn.style.setProperty('--gx', '50%');
+    btn.style.setProperty('--gy', '50%');
+  });
+})();
