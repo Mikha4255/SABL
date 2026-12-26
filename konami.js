@@ -1,9 +1,7 @@
 'use strict';
-/* ===== Konami-пасхалка: ↑↑↓↓←→←→BA → конфетти + режим «ХАЙП 100» ===== */
 (function(){
-  const SEQ = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   const COLORS = ['#ff4d00','#ff6f00','#ff8b42','#d4af37','#dc0c0c','#f2e6d4'];
-  let idx = 0, active = false, canvas = null, ctx = null, raf = null, parts = [], banner = null, dpr = 1, started = 0;
+  let active = false, canvas = null, ctx = null, raf = null, parts = [], banner = null, dpr = 1, started = 0;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize(){
@@ -75,10 +73,4 @@
     }, 6000);
   }
   window.sablKonami = fire;
-
-  document.addEventListener('keydown', e => {
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if(k === SEQ[idx]){ idx++; if(idx === SEQ.length){ idx = 0; fire(); } }
-    else idx = (k === SEQ[0]) ? 1 : 0;
-  });
 })();

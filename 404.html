@@ -3,164 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 — страница ушла в завоз · SABL</title>
-<link id="fav" rel="icon" type="image/png" href="вспомогательные_объекты/sabl_web.png">
+<title>404 · SABL — страница ушла в завоз</title>
+<base id="sablBase" href="/">
+<script>
+(function(){
+  var seg = location.pathname.split('/').filter(Boolean);
+  var looksDir = seg.length && !/\./.test(seg[0]);
+  var guess = (location.hostname.endsWith('github.io') && looksDir) ? '/' + seg[0] + '/' : '/';
+  var base = document.getElementById('sablBase');
+  base.href = guess;
+  var cands = [guess, '/'];
+  if(looksDir) cands.push('/' + seg[0] + '/');
+  cands = cands.filter(function(v,i,a){ return a.indexOf(v) === i; });
+  (function next(i){
+    if(i >= cands.length) return;
+    fetch(cands[i] + 'index.html', { method:'HEAD' }).then(function(r){
+      if(r.ok){ base.href = cands[i]; } else { next(i+1); }
+    }).catch(function(){ next(i+1); });
+  })(0);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellota:wght@400;700&family=Caveat:wght@400..700&family=Cinzel:wght@400..900&family=Cinzel+Decorative:wght@700;900&family=DM+Serif+Text&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Bellota:wght@400;700&display=swap">
 <style>
 :root{
   --back:#070401; --ink:#1f0803; --ink2:#291612;
-  --orange:#ff4d00; --orange2:#ff6f00; --orange-light:#ff8b42;
-  --cream:#f2e6d4; --paper:#dccbb5; --muted:#9b8878; --line:rgba(242,230,212,.18);
+  --orange:#ff4d00; --orange2:#ff6f00; --orl:#ff8b42;
+  --gold:#d4af37; --red:#dc0c0c; --cream:#f2e6d4; --paper:#dccbb5; --muted:#9b8878;
+  --line:rgba(242,230,212,.18); --ok:#2ecc71; --info:#7fd0ff;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-body{
-  min-height:100vh; overflow-x:hidden; position:relative;
-  background:var(--back); color:var(--cream);
-  font-family:"Bellota",system-ui;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:40px 16px 0; text-align:center;
-}
-body::before{
-  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(700px 380px at 50% -10%, rgba(255,77,0,.16), transparent 65%),
-    radial-gradient(520px 300px at 90% 100%, rgba(255,111,0,.10), transparent 65%),
-    repeating-linear-gradient(0deg, rgba(242,230,212,.025) 0 1px, transparent 1px 3px);
-}
-.watermark{
-  position:fixed; right:-30px; bottom:-70px; z-index:0; pointer-events:none; user-select:none;
-  font-family:"Cinzel Decorative",serif; font-weight:900; line-height:1;
-  font-size:clamp(160px,30vw,340px); color:transparent;
-  -webkit-text-stroke:1px rgba(255,77,0,.14);
-  animation:drift 14s ease-in-out infinite alternate;
-}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-24px)}}
-.beam{
-  position:fixed; top:-12%; left:50%; margin-left:-170px; width:340px; height:120%;
-  transform-origin:50% 0; pointer-events:none; z-index:0; filter:blur(6px);
-  background:linear-gradient(to bottom, rgba(255,111,0,.18), transparent 72%);
-  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
-  animation:beam 7s ease-in-out infinite alternate;
-}
-@keyframes beam{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-.ember{position:fixed; bottom:-12px; width:6px; height:6px; border-radius:50%; background:var(--orange2); opacity:0; z-index:0; pointer-events:none; animation:rise linear infinite;}
-.ember:nth-child(1){left:8%;  animation-duration:9s;   animation-delay:0s;}
-.ember:nth-child(2){left:22%; animation-duration:12s;  animation-delay:2s;}
-.ember:nth-child(3){left:37%; animation-duration:10s;  animation-delay:4s;}
-.ember:nth-child(4){left:52%; animation-duration:14s;  animation-delay:1s;}
-.ember:nth-child(5){left:66%; animation-duration:11s;  animation-delay:3s;}
-.ember:nth-child(6){left:80%; animation-duration:13s;  animation-delay:5s;}
-.ember:nth-child(7){left:91%; animation-duration:9.5s; animation-delay:2.5s;}
-.ember:nth-child(8){left:45%; animation-duration:15s;  animation-delay:6s;}
-@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.7}100%{transform:translateY(-105vh);opacity:0}}
-
-.bulbs{position:relative; z-index:2; display:flex; justify-content:space-between; width:min(92%,760px); margin:0 auto 18px;}
-.bulbs i{width:10px; height:10px; border-radius:50%; background:var(--orange2); box-shadow:0 0 12px rgba(255,111,0,.8); animation:bulb 1.6s ease-in-out infinite;}
-.bulbs i:nth-child(odd){animation-delay:.8s;}
-.bulbs i:nth-child(3n){animation-delay:.4s;}
-@keyframes bulb{0%,100%{opacity:.25;box-shadow:0 0 4px rgba(255,111,0,.3)}50%{opacity:1;box-shadow:0 0 14px rgba(255,111,0,.9)}}
-
-.card{
-  position:relative; z-index:2; overflow:hidden;
-  width:min(92%,760px); padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);
-  border:3px solid var(--orange); border-radius:26px;
-  background:radial-gradient(480px 240px at 15% 0%, rgba(255,77,0,.15), transparent 60%),linear-gradient(160deg,var(--ink),var(--ink2));
-  box-shadow:0 22px 45px rgba(255,77,0,.16);
-}
-.kicker{font-weight:700; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--orange2); margin-bottom:10px;}
-.code{
-  font-family:"Cinzel Decorative",serif; font-weight:900; line-height:.9;
-  font-size:clamp(84px,18vw,168px); color:var(--cream);
-  text-shadow:6px 6px 0 rgba(255,77,0,.35), 0 0 34px rgba(255,77,0,.35);
-  animation:flicker 5s infinite;
-}
-@keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
-.tag{font-family:"Caveat",cursive; font-size:clamp(26px,4vw,40px); color:var(--orange-light); transform:rotate(-1deg); margin:10px 0 14px;}
-.desc{font-size:clamp(16px,1.8vw,19px); line-height:1.65; color:var(--paper); max-width:560px; margin:0 auto 18px;}
-.badpath{display:inline-block; margin:0 auto 22px; padding:5px 12px; border:2px solid var(--line); border-radius:10px; background:var(--back); color:var(--orange-light); font-size:13px; word-break:break-all;}
-.badpath b{color:var(--muted); font-weight:400;}
-.actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-.btn{display:inline-block; padding:14px 34px; background:var(--orange); color:var(--back); border:none; border-radius:30px; font:700 18px "Bellota",system-ui; text-decoration:none; cursor:pointer; box-shadow:6px 6px 0 rgba(255,77,0,.25); transition:all .3s ease;}
-.btn:hover{transform:translate(-2px,-2px) rotate(-1deg); box-shadow:9px 9px 0 rgba(255,77,0,.3); background:var(--orange-light);}
-.btn.ghost{background:transparent; border:2px solid var(--orange2); color:var(--orange2); box-shadow:none; padding:12px 28px;}
-.btn.ghost:hover{background:var(--orange2); color:var(--back); transform:scale(1.05);}
-.seal{
-  position:absolute; top:18px; right:18px; width:92px; height:92px; border-radius:50%;
-  border:2px dashed var(--orange2); background:rgba(255,77,0,.07);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  color:var(--orange-light); transform:rotate(10deg); transition:transform .4s ease;
-}
-.seal:hover{transform:rotate(-6deg) scale(1.08);}
-.seal i{font-style:normal; font-family:"Cinzel",serif; font-size:30px; line-height:1;}
-.seal b{font-size:8px; letter-spacing:.14em; color:var(--muted);}
-.note{margin-top:22px; font-size:13px; color:var(--muted); line-height:1.5;}
-
-.ticker{position:relative; z-index:2; width:100%; overflow:hidden; border-top:2px solid var(--line); margin-top:34px; padding:12px 0 14px;}
-.ticker-track{display:flex; width:max-content; animation:tick 22s linear infinite;}
-.ticker:hover .ticker-track{animation-play-state:paused;}
-.ticker span{white-space:nowrap; font-weight:700; font-size:12px; letter-spacing:.22em; color:var(--orange2);}
-.ticker i{font-style:normal; color:var(--orange-light); padding:0 14px;}
-@keyframes tick{to{transform:translateX(-50%)}}
-.foot{position:relative; z-index:2; padding:14px 0 18px; font-size:12px; color:var(--muted);}
-
-@media (max-width:600px){
-  .seal{width:64px; height:64px; top:12px; right:12px;}
-  .seal i{font-size:20px;}
-  .seal b{font-size:6px;}
-  .bulbs i{width:7px; height:7px;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--orange2) var(--back)}
+body{min-height:100vh;background:var(--back);color:var(--cream);font-family:"Bellota",system-ui,sans-serif;overflow-x:hidden}
+body::-webkit-scrollbar{width:12px}
+body::-webkit-scrollbar-track{background:var(--back)}
+body::-webkit-scrollbar-thumb{background:var(--orange2);border-radius:6px;border:3px solid var(--back)}
+body::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .aurora{position:absolute;inset:-45%;filter:blur(30px) saturate(1.25);
+  background:radial-gradient(38% 55% at 18% 28%,rgba(255,77,0,.34),transparent 60%),
+             radial-gradient(32% 50% at 82% 20%,rgba(220,12,12,.30),transparent 60%),
+             radial-gradient(42% 58% at 62% 84%,rgba(212,175,55,.20),transparent 60%);
+  animation:bgDrift 13s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.1)}}
+.bg .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+.bg .ember{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 35% 35%,#fff0d0,#ff8b42 55%,rgba(255,111,0,0));
+  box-shadow:0 0 10px 2px rgba(255,77,0,.45);animation:emberUp 8s linear infinite}
+.bg .ember:nth-child(3){left:8%;animation-delay:0s}
+.bg .ember:nth-child(4){left:22%;animation-delay:1.6s;width:5px;height:5px}
+.bg .ember:nth-child(5){left:37%;animation-delay:3.1s}
+.bg .ember:nth-child(6){left:52%;animation-delay:.9s;width:5px;height:5px}
+.bg .ember:nth-child(7){left:66%;animation-delay:4.2s}
+.bg .ember:nth-child(8){left:79%;animation-delay:2.3s;width:6px;height:6px}
+.bg .ember:nth-child(9){left:91%;animation-delay:5.4s}
+@keyframes emberUp{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.95}70%{opacity:.6}100%{transform:translateY(-105vh) translateX(16px) scale(1.15);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(94%,1060px);margin:0 auto;padding:34px 0 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 20px;border:2px solid var(--orange2);border-radius:20px;
+  background:linear-gradient(150deg,rgba(42,11,3,.9),rgba(31,8,3,.9));box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.brand{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:22px;color:var(--orange);letter-spacing:.08em}
+.brand i{color:var(--gold);font-style:normal}
+.top .tag{font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--orl)}
+.hero{text-align:center;padding:44px 10px 10px}
+.code{display:inline-flex;gap:.04em;font-family:"Cinzel Decorative",serif;font-weight:900;line-height:.9;
+  font-size:clamp(96px,22vw,220px);color:var(--orange);
+  text-shadow:0 0 34px rgba(255,77,0,.55),5px 5px 0 rgba(132,0,0,.6);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease}
+.code .zero{color:var(--gold);text-shadow:0 0 34px rgba(212,175,55,.6),5px 5px 0 rgba(132,0,0,.6);animation:zeroPulse 2.4s ease-in-out infinite}
+@keyframes zeroPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+h1{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(26px,4.6vw,48px);color:var(--cream);margin:18px 0 12px;text-shadow:3px 3px 0 rgba(132,0,0,.5)}
+.lead{max-width:640px;margin:0 auto;font-weight:700;font-size:clamp(15px,2vw,18px);line-height:1.6;color:var(--paper)}
+.attempt{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px auto 0;
+  padding:12px 18px;border:2px dashed var(--gold);border-radius:16px;background:rgba(41,22,18,.7)}
+.attempt-lab{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.attempt code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--cream);
+  background:var(--back);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attempt button{padding:8px 14px;border:2px solid var(--orange2);border-radius:12px;background:transparent;color:var(--orange2);
+  font:700 13px "Bellota",system-ui;cursor:pointer;transition:all .25s}
+.attempt button:hover{background:var(--orange2);color:var(--back);transform:translateY(-2px)}
+.direct-note{max-width:620px;margin:22px auto 0;padding:14px 18px;border:2px solid var(--info);border-radius:16px;
+  background:rgba(127,208,255,.08);color:var(--cream);font-weight:700;font-size:14px;line-height:1.6}
+.doors{margin:36px auto 0;padding:22px;border:3px solid var(--orange2);border-radius:24px;
+  background:linear-gradient(160deg,rgba(42,11,3,.92),rgba(31,8,3,.92));box-shadow:0 22px 50px rgba(255,77,0,.16)}
+.doors h2{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(20px,3vw,30px);color:var(--orange);margin-bottom:6px}
+.doors .sub{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:16px}
+.search-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.search-row input{flex:1;min-width:220px;padding:13px 16px;background:var(--back);border:2px solid var(--line);border-radius:14px;
+  color:var(--cream);font:700 15px "Bellota",system-ui;transition:border-color .25s}
+.search-row input:focus{outline:none;border-color:var(--orange)}
+.search-row .count{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);
+  border:2px solid var(--ok);border-radius:12px;padding:6px 12px;white-space:nowrap}
+.door-list{list-style:none;max-height:46vh;overflow-y:auto;padding-right:8px;
+  scrollbar-width:thin;scrollbar-color:var(--orange) var(--ink2)}
+.door-list::-webkit-scrollbar{width:10px}
+.door-list::-webkit-scrollbar-track{background:var(--ink2);border-radius:5px}
+.door-list::-webkit-scrollbar-thumb{background:var(--orange);border-radius:5px}
+.door-list::-webkit-scrollbar-thumb:hover{background:var(--orl)}
+.door-list li{margin-bottom:10px}
+.door-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid var(--line);border-radius:16px;
+  background:var(--ink);transition:transform .25s,border-color .25s,box-shadow .25s}
+.door-list a:hover{transform:translateX(6px);border-color:var(--orange);box-shadow:0 10px 24px rgba(255,77,0,.28)}
+.door-list .ico{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:20px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,139,66,.35),rgba(132,0,0,.5));border:2px solid var(--orange2)}
+.door-list .txt{flex:1;min-width:0}
+.door-list .t{display:block;font-weight:700;font-size:17px;color:var(--cream)}
+.door-list .d{display:block;font-weight:700;font-size:13px;color:var(--muted);margin-top:2px}
+.door-list .arr{font-size:18px;color:var(--orl);transition:transform .25s}
+.door-list a:hover .arr{transform:translateX(4px)}
+.door-list a.ext .arr{color:var(--info)}
+.door-empty{padding:18px;text-align:center;font-weight:700;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:30px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:18px;font:700 16px "Bellota",system-ui;
+  cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn.primary{background:var(--orange);color:var(--back);border:none;box-shadow:0 8px 24px rgba(255,77,0,.45)}
+.btn.primary:hover{transform:translateY(-3px) scale(1.03);background:var(--orl);box-shadow:0 14px 34px rgba(255,77,0,.6)}
+.btn.ghost{background:transparent;color:var(--orange2);border:2px solid var(--orange2)}
+.btn.ghost:hover{transform:translateY(-3px);background:var(--orange2);color:var(--back)}
+.btn:active{transform:scale(.97)}
+.foot{margin-top:34px;text-align:center;font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.foot b{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:50;padding:12px 22px;border-radius:24px;
+  background:var(--ok);color:var(--back);font:700 15px "Bellota",system-ui;box-shadow:0 8px 24px rgba(46,204,113,.4);animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:700px){
+  .wrap{padding:20px 0 44px}
+  .hero{padding:28px 4px 6px}
+  .doors{padding:16px}
+  .door-list{max-height:52vh}
+  .attempt code{max-width:80vw}
 }
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none !important; transition:none !important;}
+  .bg .aurora,.bg .ember,.code .zero{animation:none}
+  .bg .ember{opacity:0}
+  .code{transition:none}
 }
 </style>
 </head>
 <body>
-<span class="watermark" aria-hidden="true">404</span>
-<div class="beam" aria-hidden="true"></div>
-<i class="ember"></i><i class="ember"></i><i class="ember"></i><i class="ember"></i>
-<i class="ember"></i><i class="ember"></i><i class="ember"></i><i class="ember"></i>
-
-<div class="bulbs" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<div class="bg" aria-hidden="true">
+  <i class="aurora"></i><i class="grain"></i>
+  <i class="ember"></i><i class="ember"></i><i class="ember"></i><i class="ember"></i>
+  <i class="ember"></i><i class="ember"></i><i class="ember"></i>
 </div>
 
-<main class="card">
-  <div class="seal" aria-hidden="true"><i>∅</i><b>НЕ ВРУЧАЛАСЬ</b></div>
-  <p class="kicker">SABL · церемония · дело №404</p>
-  <div class="code">404</div>
-  <p class="tag">Страница ушла в завоз и не вернулась.</p>
-  <p class="desc">
-    Мы проверили все парты, все номинации и даже стену перед НВЛ — этой страницы нигде нет.
-    Возможно, её забрал лучший завозёр года. Возможно, её никогда не существовало.
-    Организатор разводит руками, но премию продолжает.
-  </p>
-  <p class="badpath"><b>ты искал:</b> <span id="badPath">…</span></p>
-  <div class="actions">
-    <a class="btn" id="goHome" href="./">Вернуться на главную</a>
-    <a class="btn ghost" id="goTop" href="./#topWeek">Открыть топ недели</a>
-  </div>
-  <p class="note">Искал награду? Она в личном кабинете. Искал смысл? Его тут нет — только хайп.</p>
-</main>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">SABL <i>✦</i> 1535</span>
+    <span class="tag">служебная страница · потеряшка</span>
+  </header>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>СТРАНИЦА НЕ НАЙДЕНА<i>✦</i>ЗАВОЗ НЕ УДАЛСЯ<i>✦</i>НОМИНАЦИЯ ПУСТА<i>✦</i>ПРОЖЕКТОР СВЕТИТ В ПУСТОТУ<i>✦</i>ЛАВРЫ ОСТАЛИСЬ<i>✦</i>СТРАНИЦА НЕ НАЙДЕНА<i>✦</i>ЗАВОЗ НЕ УДАЛСЯ<i>✦</i>НОМИНАЦИЯ ПУСТА<i>✦</i>ПРОЖЕКТОР СВЕТИТ В ПУСТОТУ<i>✦</i>ЛАВРЫ ОСТАЛИСЬ<i>✦</i></span>
-    <span>СТРАНИЦА НЕ НАЙДЕНА<i>✦</i>ЗАВОЗ НЕ УДАЛСЯ<i>✦</i>НОМИНАЦИЯ ПУСТА<i>✦</i>ПРОЖЕКТОР СВЕТИТ В ПУСТОТУ<i>✦</i>ЛАВРЫ ОСТАЛИСЬ<i>✦</i>СТРАНИЦА НЕ НАЙДЕНА<i>✦</i>ЗАВОЗ НЕ УДАЛСЯ<i>✦</i>НОМИНАЦИЯ ПУСТА<i>✦</i>ПРОЖЕКТОР СВЕТИТ В ПУСТОТУ<i>✦</i>ЛАВРЫ ОСТАЛИСЬ<i>✦</i></span>
-  </div>
+  <section class="hero">
+    <div class="code" id="code" aria-hidden="true"><span>4</span><span class="zero">0</span><span>4</span></div>
+    <h1>Страница ушла в завоз</h1>
+    <p class="lead">Такой ссылки в премии нет: либо её съел воздухан года, либо адрес набран с опечаткой. Ничего страшного — ниже все настоящие двери.</p>
+    <div class="attempt" id="attemptBox" hidden>
+      <span class="attempt-lab">ты пытался открыть</span>
+      <code id="attemptPath"></code>
+      <button type="button" id="copyPath">копировать</button>
+    </div>
+    <p class="direct-note" id="directNote" hidden> Выбери раздел ниже или вернись на главную.</p>
+  </section>
+
+  <section class="doors">
+    <h2>Настоящие двери премии</h2>
+    <p class="sub">Живой поиск по разделам</p>
+    <div class="search-row">
+      <input id="doorSearch" type="text" placeholder="Найти раздел…" autocomplete="off" aria-label="Поиск по разделам сайта">
+      <span class="count" id="doorCount"></span>
+    </div>
+    <ul class="door-list" id="doorList"></ul>
+    <noscript>
+      <ul class="door-list">
+        <li><a href="index.html"><span class="txt"><span class="t">Главная</span></span></a></li>
+        <li><a href="index.html#nom"><span class="txt"><span class="t">Номинации</span></span></a></li>
+        <li><a href="index.html#calendar"><span class="txt"><span class="t">Календарь сезона</span></span></a></li>
+        <li><a href="index.html#faq"><span class="txt"><span class="t">FAQ</span></span></a></li>
+      </ul>
+    </noscript>
+  </section>
+
+  <section class="actions">
+    <a class="btn primary" id="homeBtn" href="index.html">← На главную</a>
+    <a class="btn ghost" href="https://t.me/+J8AarAYAgAY5ZTNi" target="_blank" rel="noopener">Телеграм канала</a>
+    <a class="btn ghost" href="mailto:sablaward1535@gmail.com">Написать организатору</a>
+  </section>
+
+  <footer class="foot">SABL · премия, которой не должно быть третий год · <b>Не фейл года, а завоз</b></footer>
 </div>
-<p class="foot">«Strange Academics of Biology and Literature» · премия, которой не должно быть · <span id="yr"></span></p>
 
 <script>
+'use strict';
 (function(){
-  var base = location.pathname.indexOf('/SABL') !== -1 ? '/SABL/' : '/';
-  document.getElementById('goHome').href = base;
-  document.getElementById('goTop').href = base + '#topWeek';
-  document.getElementById('badPath').textContent = location.pathname + location.search;
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  var f = document.getElementById('fav');
-  if(f) f.href = base + 'вспомогательные_объекты/sabl_web.png';
+  /* Прямой заход на 404.html vs автоматически подставленная 404 */
+  var isDirect = /404\.html?$/i.test(location.pathname);
+  var raw = location.pathname + location.search + location.hash;
+  var box = document.getElementById('attemptBox');
+  var note = document.getElementById('directNote');
+  if(isDirect){
+    note.hidden = false;
+  } else {
+    box.hidden = false;
+    var shown = decodeURIComponent(raw);
+    if(shown.length > 72) shown = shown.slice(0, 40) + '…' + shown.slice(-24);
+    document.getElementById('attemptPath').textContent = shown;
+    document.getElementById('attemptPath').title = decodeURIComponent(raw);
+  }
+
+  /* Копирование пути с тостом */
+  var toastTimer = null;
+  function toast(msg){
+    var old = document.querySelector('.toast'); if(old) old.remove();
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.remove(); }, 2200);
+  }
+  document.getElementById('copyPath').addEventListener('click', function(){
+    var text = decodeURIComponent(raw);
+    function done(){ toast('Путь скопирован ✦ кидай организатору'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('Не удалось скопировать'); }
+      ta.remove();
+    }
+  });
+
+  /* Живой поиск по настоящим разделам */
+  var DOORS = [
+    { i:'🏠', t:'Главная', d:'афиша, хайп, цитата дня и гороскоп', h:'index.html', k:'главная home афиша хайп цитата гороскоп' },
+    { i:'🏆', t:'Номинации', d:'архив 2025–2027 и кнопка «Предложить»', h:'index.html#nom', k:'номинации архив победители предложить номинанты' },
+    { i:'📅', t:'Календарь сезона', d:'туры, дедлайны и дата церемонии', h:'index.html#calendar', k:'календарь туры даты дедлайн церемония' },
+    { i:'📈', t:'Топ недели', d:'средний хайп за прошлую неделю', h:'index.html#topWeek', k:'топ рейтинг хайп неделя таблица' },
+    { i:'❓', t:'FAQ', d:'как голосовать и когда объявят победителей', h:'index.html#faq', k:'faq вопросы правила голосование победители' },
+    { i:'👤', t:'Кабинет', d:'вход, награды, график хайпа, отправка цитат', h:'index.html', k:'кабинет вход аккаунт пароль награды цитаты', note:'кнопка 👤 вверху главной' },
+    { i:'📜', t:'Правила премии', d:'официальный документ на Яндекс.Диске', h:'https://disk.yandex.ru/i/4OpLfF8TMFqYwA', ext:true, k:'правила документ диск этапы туры' },
+    { i:'✈️', t:'Телеграм канала', d:'анонсы, мемы и связь с организатором', h:'https://t.me/+J8AarAYAgAY5ZTNi', ext:true, k:'телеграм канал анонсы мемы связь' }
+  ];
+  var list = document.getElementById('doorList');
+  var count = document.getElementById('doorCount');
+  var input = document.getElementById('doorSearch');
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function render(q){
+    q = (q || '').trim().toLowerCase();
+    var hits = DOORS.filter(function(d){
+      if(!q) return true;
+      return (d.t + ' ' + d.d + ' ' + d.k).toLowerCase().indexOf(q) !== -1;
+    });
+    count.textContent = hits.length + ' из ' + DOORS.length;
+    if(!hits.length){
+      list.innerHTML = '<li class="door-empty">Ничего не нашлось по «' + esc(q) + '». Попробуй «номинации», «календарь», «топ» или «правила».</li>';
+      return;
+    }
+    list.innerHTML = hits.map(function(d){
+      return '<li><a class="' + (d.ext ? 'ext' : '') + '" href="' + esc(d.h) + '"' + (d.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="ico" aria-hidden="true">' + d.i + '</span>' +
+        '<span class="txt"><span class="t">' + esc(d.t) + '</span><span class="d">' + esc(d.d) + (d.note ? ' · ' + esc(d.note) : '') + '</span></span>' +
+        '<span class="arr" aria-hidden="true">' + (d.ext ? '↗' : '→') + '</span></a></li>';
+    }).join('');
+  }
+  input.addEventListener('input', function(){ render(input.value); });
+  render('');
+
+  /* Магнитный наклон цифр 404 на десктопе */
+  var code = document.getElementById('code');
+  if(window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var raf = null;
+    code.addEventListener('pointermove', function(e){
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = code.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        code.style.setProperty('--ry', ((px - .5) * 12).toFixed(2) + 'deg');
+        code.style.setProperty('--rx', ((.5 - py) * 10).toFixed(2) + 'deg');
+      });
+    });
+    code.addEventListener('pointerleave', function(){
+      code.style.setProperty('--rx', '0deg');
+      code.style.setProperty('--ry', '0deg');
+    });
+  }
 })();
 </script>
 </body>

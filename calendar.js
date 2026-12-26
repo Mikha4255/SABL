@@ -20,7 +20,7 @@ const SABL_EVENTS = [
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const p = n => String(n).padStart(2,'0');
   const startTs = e => Date.parse(e.start + 'T00:00:00+03:00');
-  const endEx = e => Date.parse(e.end + 'T00:00:00+03:00') + DAY; // конец включительно: 23:59
+  const endEx = e => Date.parse(e.end + 'T00:00:00+03:00') + DAY;
   const parts = s => s.split('-').map(Number);
   const rangeLabel = e => {
     if(e.tba){ const [y,m] = parts(e.month); return MON_FULL[m-1] + ' ' + y + ' · дата уточняется'; }

@@ -15,7 +15,7 @@
     <i class="cc-aurora" aria-hidden="true"></i><i class="cc-grain" aria-hidden="true"></i>
     <i class="cc-ember c1" aria-hidden="true"></i><i class="cc-ember c2" aria-hidden="true"></i><i class="cc-ember c3" aria-hidden="true"></i>
     <i class="cc-ember c4" aria-hidden="true"></i><i class="cc-ember c5" aria-hidden="true"></i><i class="cc-ember c6" aria-hidden="true"></i>
-    <button class="cc-seal" id="ccSeal" type="button" title="Круглая печать SABL: 5 быстрых кликов = секрет" aria-label="Печать SABL: пять быстрых нажатий открывают секрет">✦<i class="cc-seal-count" id="ccSealCount" aria-hidden="true"></i></button>
+    <button class="cc-seal" id="ccSeal" type="button" title="Печать SABL: 5 быстрых нажатий = секрет" aria-label="Печать SABL: пять быстрых нажатий открывают секрет">✦<i class="cc-seal-count" id="ccSealCount" aria-hidden="true"></i></button>
     <div class="cc-inner">
       <div class="cc-left">
         <span class="cc-kicker">Финал сезона · онлайн · 1535</span>

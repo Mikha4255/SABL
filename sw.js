@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'sabl-v6';
+const CACHE = 'sabl-v7';
 const CORE = [
   './', 'index.html', 'style.css', 'styles.css', 'cabinet.css', 'hype.css', 'sabl.css', 'extras.css',
   'script.js', 'vote.js', 'cabinet.js', 'hype.js', 'extras.js', 'reveal.js', 'skeleton.js', 'noms-data.js', 'noms-render.js', 'nav.js', 'calendar.js',

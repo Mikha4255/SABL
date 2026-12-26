@@ -264,7 +264,7 @@ footer > div {
 }
 .footer-pictures { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .footer-pictures a { transition: all 0.42s ease; }
-.footer-pictures .main-logo { width: 140px; display: block; transition: all 0.42s ease; }
+.footer-pictures .main-logo { width: 190px; display: block; transition: all 0.42s ease; }
 .footer-pictures .main-logo:hover { transform: rotate(2deg) scale(1.03); }
 .footer-pictures .main-part { width: 190px; display: block; transition: all 0.42s ease; }
 .footer-pictures .main-part:hover { transform: rotate(-2deg) scale(1.03); }

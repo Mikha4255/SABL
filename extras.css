@@ -465,3 +465,114 @@ body::-webkit-scrollbar-thumb:hover{background:var(--orange);}
 .cc-seal.tap{animation:ccTap .3s cubic-bezier(.2,1.6,.3,1);}
 @keyframes ccTap{0%{transform:scale(.86) rotate(-8deg);}100%{transform:scale(1) rotate(0);}}
 @media (prefers-reduced-motion: reduce){ .cc-seal.tap{animation:none;} }
+
+/* ===== Летящие угольки в блоках SABL и топ недели ===== */
+.sabl{position:relative;overflow:hidden;}
+.fx-wrap{position:relative;}
+.fx-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;border-radius:inherit;}
+.fx-embers::before, .fx-embers::after{
+  content:'';position:absolute;left:6%;bottom:-3%;width:5px;height:5px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 35% 35%,#ffd9a0,#ff6f00 60%,rgba(255,77,0,0));
+  box-shadow:
+    14vw 6vh 0 -1px rgba(255,111,0,.8),
+    32vw 12vh 0 0 rgba(255,139,66,.7),
+    52vw 3vh 0 -1px rgba(212,175,55,.7),
+    70vw 9vh 0 0 rgba(255,77,0,.75),
+    86vw 15vh 0 -1px rgba(255,139,66,.65),
+    24vw 22vh 0 -1px rgba(255,217,160,.6),
+    62vw 26vh 0 0 rgba(255,111,0,.6);
+  animation:fxEmberRise 7s linear infinite;
+}
+.fx-embers::after{
+  left:12%;animation-duration:9.5s;animation-delay:3.2s;
+  box-shadow:
+    8vw 4vh 0 -1px rgba(255,139,66,.7),
+    26vw 10vh 0 0 rgba(255,77,0,.7),
+    46vw 2vh 0 -1px rgba(255,217,160,.65),
+    66vw 14vh 0 0 rgba(212,175,55,.6),
+    82vw 7vh 0 -1px rgba(255,111,0,.7),
+    40vw 19vh 0 -1px rgba(255,139,66,.6);
+}
+@keyframes fxEmberRise{
+  0%{bottom:-3%;opacity:0;}
+  10%{opacity:.9;}
+  70%{opacity:.55;}
+  100%{bottom:103%;opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .fx-embers::before, .fx-embers::after{animation:none;opacity:0;}
+}
+
+/* ===== Мобильная правка отсчёта: печать больше не накладывается на текст ===== */
+@media (max-width:700px){
+  .cc-inner{padding:78px 18px 28px;}
+  .cc-kicker{font-size:11px;letter-spacing:.22em;}
+  .cc-title{font-size:clamp(26px,7.4vw,40px);}
+  .cc-seal{top:14px;right:14px;width:52px;height:52px;font-size:21px;}
+  .cc-date{font-size:15px;}
+  .cc-hint{font-size:11px;}
+}
+
+/* ===== Угольки SABL: ярче, крупнее, гуще ===== */
+.sabl .fx-embers::before,
+.sabl .fx-embers::after{
+  width:8px;height:8px;
+  background:radial-gradient(circle at 35% 35%,#fff0d0,#ff8b42 55%,rgba(255,111,0,0));
+  animation-name:fxEmberRiseBright;
+}
+.sabl .fx-embers::before{
+  animation-duration:6.5s;
+  box-shadow:
+    10vw 5vh 0 0 rgba(255,139,66,.95),
+    10vw 5vh 7px 1px rgba(255,77,0,.5),
+    22vw 14vh 0 -1px rgba(255,217,160,.9),
+    22vw 14vh 6px 0 rgba(255,111,0,.45),
+    34vw 3vh 0 0 rgba(255,111,0,.95),
+    34vw 3vh 7px 1px rgba(220,12,12,.4),
+    46vw 10vh 0 -1px rgba(212,175,55,.9),
+    46vw 10vh 6px 0 rgba(212,175,55,.4),
+    58vw 18vh 0 0 rgba(255,139,66,.95),
+    58vw 18vh 7px 1px rgba(255,77,0,.5),
+    70vw 7vh 0 -1px rgba(255,240,208,.9),
+    70vw 7vh 6px 0 rgba(255,111,0,.45),
+    82vw 13vh 0 0 rgba(255,111,0,.95),
+    82vw 13vh 7px 1px rgba(220,12,12,.4),
+    90vw 22vh 0 -1px rgba(255,139,66,.9),
+    90vw 22vh 6px 0 rgba(255,77,0,.45),
+    16vw 26vh 0 -1px rgba(255,217,160,.85),
+    40vw 30vh 0 0 rgba(255,111,0,.9),
+    64vw 34vh 0 -1px rgba(212,175,55,.85),
+    86vw 38vh 0 0 rgba(255,139,66,.85);
+}
+.sabl .fx-embers::after{
+  left:10%;width:7px;height:7px;animation-duration:8.5s;animation-delay:2.4s;
+  box-shadow:
+    6vw 4vh 0 0 rgba(255,240,208,.9),
+    6vw 4vh 6px 0 rgba(255,111,0,.45),
+    18vw 11vh 0 -1px rgba(255,139,66,.95),
+    18vw 11vh 6px 1px rgba(255,77,0,.45),
+    30vw 2vh 0 0 rgba(255,111,0,.95),
+    30vw 2vh 7px 1px rgba(220,12,12,.4),
+    44vw 8vh 0 -1px rgba(212,175,55,.9),
+    44vw 8vh 6px 0 rgba(212,175,55,.4),
+    56vw 16vh 0 0 rgba(255,217,160,.9),
+    56vw 16vh 6px 0 rgba(255,111,0,.45),
+    68vw 6vh 0 -1px rgba(255,139,66,.95),
+    68vw 6vh 7px 1px rgba(255,77,0,.5),
+    80vw 12vh 0 0 rgba(255,111,0,.95),
+    80vw 12vh 6px 0 rgba(220,12,12,.4),
+    92vw 20vh 0 -1px rgba(255,240,208,.85),
+    12vw 24vh 0 0 rgba(255,139,66,.85),
+    36vw 28vh 0 -1px rgba(255,111,0,.85),
+    60vw 32vh 0 0 rgba(212,175,55,.85),
+    84vw 36vh 0 -1px rgba(255,217,160,.8);
+}
+@keyframes fxEmberRiseBright{
+  0%{bottom:-3%;opacity:0;}
+  10%{opacity:1;}
+  70%{opacity:.8;}
+  100%{bottom:103%;opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .sabl .fx-embers::before, .sabl .fx-embers::after{animation:none;opacity:0;}
+}
