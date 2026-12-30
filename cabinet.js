@@ -2,6 +2,7 @@
 
 const CAB_ORG_TG = 'https://t.me/sergeev_m1kha1l';
 const CAB_PIC_DIR = 'nom_pic_2027/';
+const ACH_VOTE_ID = 'participant_vote'; // ⚙️ id авто-ачивки «Участник голосования» (должен совпадать с узлом в каталоге)
 const CAB_NOM_PICS = {
   'sabl king': 'sabl-king.png',
   'sabl queen': 'sabl-queen.png',
@@ -25,7 +26,7 @@ function cabPicFor(a){
 }
 
 const CAB_URL = String.fromCharCode(104,116,116,112,115,58,47,47,118,111,116,101,45,49,53,51,53,45,115,97,98,108,45,100,101,102,97,117,108,116,45,114,116,100,98,46,101,117,114,111,112,101,45,119,101,115,116,49,46,102,105,114,101,98,97,115,101,100,97,116,97,98,97,115,101,46,97,112,112);
-const CAB_AUTH = '/auth_2027', CAB_AWARDS = '/awards_2027';
+const CAB_AUTH = '/auth_2027', CAB_AWARDS = '/awards_2027', CAB_ACH = '/achievements_2027';
 const CAB_LS = 'sabl2027_auth_user';
 let cabKey = localStorage.getItem(CAB_LS) || null;
 
@@ -44,6 +45,7 @@ async function cabPut(p,d){
 function cabToArray(x){ if(!x) return []; if(Array.isArray(x)) return x; return Object.keys(x).sort((a,b)=>Number(a)-Number(b)).map(k=>x[k]); }
 function cabEsc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+/* ---- Плавное открытие/закрытие ---- */
 let cabClosing = false, cabCloseTimer = null;
 function cabOpen(){
   const ov = document.getElementById('cabinetOverlay');
@@ -68,6 +70,20 @@ function cabClose(){
   }, 380);
 }
 
+/* ---- Авто-ачивка «Участник голосования» (вызывать после успешного голоса) ---- */
+window.cabGrantVoteAchievement = async function(key){
+  key = key || localStorage.getItem(CAB_LS);
+  if(!key) return;
+  const enc = encodeURIComponent(key);
+  const list = cabToArray(await cabGet(CAB_ACH+'/'+enc+'.json'));
+  if(list.some(a => a.id === ACH_VOTE_ID)) return;
+  list.push({ id:ACH_VOTE_ID, icon:'🗳️', title:'Участник голосования', desc:'Проголосовал(а) в сезоне SABL 2027', t:Date.now(), by:'auto' });
+  if(await cabPut(CAB_ACH+'/'+enc+'.json', list) && key === localStorage.getItem(CAB_LS)){
+    cabRender();
+  }
+};
+
+/* ---- Спарклайн хайпа ---- */
 function cabSpark(hist){
   if(!hist.length) return '<p class="cab-empty">График появится после первого обновления хайпа.</p>';
   if(hist.length===1) return '<p class="cab-empty">Одна точка: '+hist[0].v+'. График наберётся за следующие окна (16 окон ≈ сутки).</p>';
@@ -87,21 +103,24 @@ function cabSpark(hist){
     '</svg><div class="cab-spark-meta"><span>мин '+min+'</span><span>макс '+max+'</span><span>сейчас '+vs[vs.length-1]+'</span><span>'+hist.length+' окон ≈ '+Math.round(hist.length*1.5)+' ч</span></div></div>';
 }
 
+/* ---- Рендер кабинета ---- */
 async function cabRender(){
   const body = document.getElementById('cabinetBody');
   if(!cabKey){ cabRenderLogin(body); return; }
   const enc = encodeURIComponent(cabKey);
-  const [auth, awards, hypeRec, profile, authAll] = await Promise.all([
+  const [auth, awards, hypeRec, profile, authAll, achRec] = await Promise.all([
     cabGet(CAB_AUTH+'/'+enc+'.json'),
     cabGet(CAB_AWARDS+'/'+enc+'.json'),
     cabGet('/hype_2027/'+enc+'.json'),
     cabGet('/profiles_2027/'+enc+'.json'),
-    cabGet('/auth_2027.json')
+    cabGet('/auth_2027.json'),
+    cabGet(CAB_ACH+'/'+enc+'.json')
   ]);
   const userNames = Object.keys(authAll||{}).map(k=>k.split('|')[0]);
   if(auth === null || auth === undefined){ cabKey=null; localStorage.removeItem(CAB_LS); cabRenderLogin(body); return; }
   const [fio, cls] = cabKey.split('|');
   const myAwards = cabToArray(awards);
+  const myAch = cabToArray(achRec);
   const anon = !!(profile && profile.anon);
   let crest = null, bestW = -1;
   myAwards.forEach(a=>{
@@ -112,6 +131,13 @@ async function cabRender(){
   const hist = (hypeRec && Array.isArray(hypeRec.hist) && hypeRec.hist.length) ? hypeRec.hist
              : (hypeRec && typeof hypeRec.v==='number' ? [{b:hypeRec.bucket, v:hypeRec.v}] : []);
   const alias = window.exAlias ? window.exAlias(cabKey) : 'Анонимус';
+
+  const achIco = a => a.icon
+    ? `<span class="cab-ach-ico"><img src="achivements/${cabEsc(a.icon)}" alt="" loading="lazy" onerror="this.parentNode.textContent='✦'"></span>`
+    : `<span class="cab-ach-ico">✦</span>`;
+  const achHtml = myAch.length
+    ? `<div class="cab-ach-grid">${myAch.map(a=>`<div class="cab-ach-badge">${achIco(a)}<div class="cab-ach-txt"><span class="cab-ach-name">${cabEsc(a.title||'')}</span>${a.desc?`<span class="cab-ach-desc">${cabEsc(a.desc)}</span>`:''}${a.t?`<span class="cab-ach-date">получена ${new Date(a.t).toLocaleDateString('ru-RU')}</span>`:''}</div></div>`).join('')}</div>`
+    : `<p class="cab-empty">Ачивок пока нет — голосуй и лови достижения ✦</p>`;
 
   body.innerHTML = `
     <div class="cab-id">
@@ -130,6 +156,7 @@ async function cabRender(){
         }).join('')}</div>`
         : `<p class="cab-empty">Пока пусто. Награды выдаёт организатор через админ-панель 😉</p>` }
     </div>
+    <div class="cab-section"><h3>🏅 Мои ачивки</h3>${achHtml}</div>
     <div class="cab-section"><h3>💬 Отправить цитату</h3>
       <form id="cabQuoteForm" class="cab-quote-form">
         <textarea id="cabQuoteText" maxlength="200" placeholder="Цитата, которую класс будет помнить (до 200 символов)" required></textarea>
@@ -163,7 +190,7 @@ async function cabRender(){
       cabRender();
     }
   });
-  
+
   document.getElementById('cabAnon').addEventListener('change', async e=>{
     if(await cabPut('/profiles_2027/'+enc+'.json', { anon: e.target.checked })){
       if(window.exRefreshTop) window.exRefreshTop();
@@ -172,6 +199,7 @@ async function cabRender(){
   });
 }
 
+/* ---- Экран входа / регистрации ---- */
 function cabRenderLogin(body){
   let mode = 'login';
   body.innerHTML = `

@@ -15,14 +15,18 @@ const SUG_TWO = ['пара года', 'стиль года', 'событие г�
   let currentNom = null, rows = [], allSugs = [];
 
   /* --- блокировка скролла без прыжка наверх (общая с кабинетом) --- */
-  let _y = 0, _n = 0;
+  let _n = 0;
   window.sablLockScroll = () => {
-    if(_n === 0){ _y = window.scrollY; document.body.style.top = (-_y)+'px'; document.body.classList.add('modal-open'); }
     _n++;
+    document.documentElement.classList.add('scroll-locked');
+    document.body.classList.add('modal-open');
   };
   window.sablUnlockScroll = () => {
     _n = Math.max(0, _n-1);
-    if(_n === 0){ document.body.classList.remove('modal-open'); document.body.style.top=''; window.scrollTo(0, _y); }
+    if(_n === 0){
+      document.documentElement.classList.remove('scroll-locked');
+      document.body.classList.remove('modal-open');
+    }
   };
 
   const overlay = document.createElement('div');

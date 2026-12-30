@@ -576,3 +576,49 @@ body::-webkit-scrollbar-thumb:hover{background:var(--orange);}
 @media (prefers-reduced-motion: reduce){
   .sabl .fx-embers::before, .sabl .fx-embers::after{animation:none;opacity:0;}
 }
+
+/* ===== Угольки на весь сайт: один фиксированный слой позади контента ===== */
+.site-embers{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;}
+.site-embers i{
+  position:absolute; bottom:-14px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; opacity:0;
+  background:radial-gradient(circle at 35% 35%, #fff0d0, #ff8b42 55%, rgba(255,111,0,0));
+  box-shadow:0 0 10px 2px rgba(255,77,0,.4);
+  animation:siteEmber var(--d) linear infinite;
+  animation-delay:var(--delay);
+}
+@keyframes siteEmber{
+  0%{ transform:translateY(0) translateX(0) scale(.6); opacity:0; }
+  8%{ opacity:.9; }
+  72%{ opacity:.5; }
+  100%{ transform:translateY(-108vh) translateX(var(--drift)) scale(1.15); opacity:0; }
+}
+
+/* ===== Ачивки в кабинете ===== */
+.cab-ach{margin-top:18px;}
+.cab-ach h4{font-family:"Forum",serif;color:var(--orange);font-size:18px;margin-bottom:10px;letter-spacing:.04em;}
+.cab-ach-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.cab-ach-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--orange2);border-radius:16px;background:linear-gradient(150deg,var(--ink-light),var(--ink-light2));box-shadow:0 6px 16px rgba(255,77,0,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;cursor:default;}
+.cab-ach-badge:hover{transform:translateY(-3px) scale(1.04);border-color:var(--orange);box-shadow:0 10px 24px rgba(255,77,0,.4);}
+.cab-ach-ico{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,139,66,.6));}
+.cab-ach-name{font:700 14px "Bellota",system-ui;color:var(--cream);}
+.cab-ach-empty{margin-top:16px;font:700 13px "Bellota",system-ui;color:var(--muted);text-align:center;padding:14px;border:2px dashed var(--line);border-radius:16px;}
+/* ===== Кабинет: прокрутка оверлея + иконки-картинки ачивок ===== */
+#cabinetOverlay{overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#cabinetOverlay .cab-panel{margin:auto;}
+.cab-ach-ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;overflow:hidden;flex-shrink:0;}
+.cab-ach-ico img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ===== Ачивки в кабинете: карточки с видимым описанием ===== */
+#cabinetOverlay{overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#cabinetOverlay .cab-panel{margin:auto;}
+.cab-ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+.cab-ach-grid .cab-ach-badge{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--orange2);border-radius:16px;background:linear-gradient(150deg,var(--ink-light),var(--ink-light2));box-shadow:0 6px 16px rgba(255,77,0,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;cursor:default;}
+.cab-ach-grid .cab-ach-badge:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 10px 24px rgba(255,77,0,.4);}
+.cab-ach-grid .cab-ach-ico{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;background:radial-gradient(circle at 35% 30%,rgba(255,139,66,.3),rgba(132,0,0,.45));border:2px solid var(--orange2);font-size:20px;color:var(--orange-light);}
+.cab-ach-grid .cab-ach-ico img{width:100%;height:100%;object-fit:cover;display:block;}
+.cab-ach-txt{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.cab-ach-name{font:700 15px "Bellota",system-ui;color:var(--cream);}
+.cab-ach-desc{font:700 12px/1.45 "Bellota",system-ui;color:var(--muted);}
+.cab-ach-date{font:700 11px "Bellota",system-ui;letter-spacing:.08em;color:var(--orange-light);}
+.cab-ach-empty{margin-top:16px;font:700 13px "Bellota",system-ui;color:var(--muted);text-align:center;padding:14px;border:2px dashed var(--line);border-radius:16px;}
+@media (max-width:700px){.cab-ach-grid{grid-template-columns:1fr;}}
